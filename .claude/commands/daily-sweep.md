@@ -171,6 +171,32 @@ Added 10 Oct 2026 to cover more jobs. Run the same guest-feed search as step 2b,
   - The Graduate Visa is UK only, so every Europe role needs a work permit. Note it in the job's notes and check that the employer sponsors. Strong routes: Netherlands highly skilled migrant, German EU Blue Card, Danish pay limit scheme, Norway skilled worker.
 - **Tracking:** add fits with `profile='europe'` and `track='europe'`. Eligible offshore wind roles are uncapped as in hard rule 6, but tailored materials go to UK roles first. With 2 strings per country and 1 per hub (about 27 searches instead of 133), the loop should take a few minutes; still run it as a background promise and poll.
 
+### 3c. Junior and internship roles (Xavier, 3 Nov 2026, every run)
+Junior roles and internships are main targets for Xavier. Graduate schemes rank lower, because his Graduate Visa ends in December 2027 (see memory `feedback_xavier_graduate_low_priority`).
+- **Search:** use the LinkedIn guest search with the experience-level filter `f_E`:
+  - **Internships:** `f_E=1`, over the past month (`f_TPR=r2592000`).
+  - **Entry level:** `f_E=2`, over the past 2 weeks (`f_TPR=r1209600`).
+  - **UK keyword strings** (geoId 101165590), each run with both filters, up to 3 to 4 pages:
+    1. `"offshore wind" OR "wind farm" OR "wind turbine" OR renewables`
+    2. `reliability OR integrity OR inspection OR "condition monitoring" OR "asset management" OR maintenance`
+    3. `subsea OR marine OR offshore OR naval OR "oil and gas" OR cable`
+    4. `(energy OR engineering OR asset) AND (analyst OR data OR modelling OR performance)`
+    5. `"mechanical engineer" OR "project engineer" OR "engineering intern" OR "junior engineer"`
+  - **Europe:** once each for the Netherlands, Denmark, Germany, Norway and Ireland with `f_E=1,2`, using string 1 plus `subsea OR "asset integrity" OR reliability`.
+  - Tested 3 Nov 2026: 15 searches returned 398 cards, of which 263 were new.
+- **Screen:**
+  - Read the full description of each candidate, and drop the ones that fail any of these:
+    - **Undergraduate placements:** "12-month placement", "year in industry" and "Bachelors intern" posts need a current student, and he finished his MSc in 2025.
+    - **Vetting:** SC or DV clearance, or a UK-passport requirement.
+    - **Language:** postings written in Dutch, German, Danish or Norwegian.
+    - **Licence:** a driving licence required (note it as a gap only if the role is otherwise very strong).
+    - **Technician roles** needing GWO, rope access or more than 2 years' hands-on work.
+  - Keep junior, assistant, associate, entry-level and paid internship roles in his fields: asset health and risk, reliability, condition monitoring, integrity, offshore wind operations and control rooms, marine and offshore operations, and energy performance analysis.
+- **Track:**
+  - Add each fit with `hot=true`. Write the source as `job board (LinkedIn junior/intern search)` and list the gaps honestly.
+  - Build materials as in step 8b: never claim hands-on skills he does not have (for example vibration analysis or a CMMS).
+  - In the summary, count junior and intern hits separately in the coverage report.
+
 ### 4. Home feed (visible-tab scroll)
 LinkedIn only loads more feed posts while the tab is **actually on screen**. In a background window the page reports `document.visibilityState == 'hidden'`, and the feed stops after a few posts. Screenshots still work then, so they don't prove visibility. Tested 10 Oct 2026.
 - Open https://www.linkedin.com/feed/. `?sortBy=RECENT` no longer works: it redirects to `/feed/foryou/` sorted by Top. Click **Sort by → Recent** under the post box and confirm the label reads "Sort by: Recent".
@@ -234,15 +260,21 @@ Check these employers' own career sites directly, because many roles never reach
 
 ### 6b. More ways to find jobs (added 19 Oct 2026)
 LinkedIn and Indeed alone miss many roles. Run these every run unless marked otherwise, all with the eligibility screen in **Offshore wind scope**:
-- **Google Jobs** (gathers Totaljobs, Reed, CV-Library, Glassdoor, company sites and niche boards in one place). In Chrome, search `offshore wind jobs`, `offshore wind analyst jobs UK`, `wind farm engineer jobs UK` and `renewable energy graduate engineer UK`, open the jobs panel, filter to the past week and read the listings. Click through to the employer's own posting and record that as the link and source. Pace it like a person: at most 6 searches.
+- **Google Jobs:** run it once only, through step 6c (`/google-jobs`).
 - **Company job systems, searched directly** with web search: `site:myworkdayjobs.com "offshore wind"`, `site:boards.greenhouse.io wind`, `site:jobs.lever.co "offshore wind"`, `site:jobs.smartrecruiters.com "offshore wind"`, `site:teamtailor.com "offshore wind"`, `site:apply.workable.com wind`, each also with `analyst`. These surface company-site roles that never reach LinkedIn.
 - **UK boards LinkedIn misses:** Energy Jobline (energyjobline.com, renewables section), Totaljobs, Reed, CV-Library, Bright Network and TargetJobs (graduate), and the government's Find a Job service (findajob.dwp.gov.uk). Use WebFetch where the page is public; otherwise Chrome. Never bypass a bot check.
-- **Process and nuclear boards** (added 22 Oct 2026): The Chemical Engineer jobs (jobs.thechemicalengineer.com, reliability and integrity sections), IET engineering jobs (engineering-jobs.theiet.org), Nuclear Institute jobs (jobs.nuclearinst.com), IMarEST Nexus jobs board (members only, Xavier's login), and Google Jobs with `reliability engineer refinery UK`, `reliability engineer chemical plant UK` and `integrity engineer nuclear UK` (inside the 6-search limit, rotating).
+- **Process and nuclear boards** (added 22 Oct 2026): The Chemical Engineer jobs (jobs.thechemicalengineer.com, reliability and integrity sections), IET engineering jobs (engineering-jobs.theiet.org), Nuclear Institute jobs (jobs.nuclearinst.com), and IMarEST Nexus jobs board (members only, Xavier's login).
 - **KTP associate posts** (ktp-uk.org/opportunities) and **jobs.ac.uk research assistant or associate posts** in wind O&M, reliability and data: salaried, MSc-level, and they suit the dissertation directly. Track them with `track='industry'`.
 - **Specialist recruiters** (offshore wind is often filled through agencies): Taylor Hopkinson, NES Fircroft, Airswift, Brunel, Spencer Ogden and Hays Energy. Check their offshore wind or renewables job pages. For an anonymous ad, find the real employer as in hard rule 5.
 - **Job alert emails Xavier can set up** (weekly, first sweep after Monday): if Gmail shows no alerts from a board in the last 14 days, add a line to the summary suggesting the exact alert to create there with strings S1 and S2. Never create accounts or alerts yourself.
 - **New projects hiring** (monthly): read offshore wind news for projects that reached a final investment decision, construction or first power in the last month, and for new O&M bases (Grimsby, Lowestoft, Great Yarmouth, Montrose, Wick, Barrow, Blyth, Hull). Add the owner and O&M contractor to the step 6 rotation for 3 months, because O&M teams are hired before first power.
 - **Coverage report:** count new eligible roles per source (LinkedIn, Indeed, Google Jobs, company job systems, boards, recruiters, KTP or jobs.ac.uk, feed, career pages). Put the counts in the summary, so sources that never produce anything can be dropped and strong ones searched harder.
+
+### 6c. Google Jobs search in Chrome (Xavier, 2 Nov 2026, every run)
+Run the `/google-jobs` skill on every sweep: follow `.claude/commands/google-jobs.md` (Xavier's method, taught 5 Nov 2026) in the person's own Chrome. It holds the steps, wording rules and screening.
+- **Search titles come from the master CVs**, read fresh each run as the skill describes. Don't keep a separate title list in this file.
+- Use only Google's Jobs tab, with the skill's 2-week date rule, and run at most 8 searches.
+- Screen as in step 3, record the source as `job board (Google Jobs via <source>)` and count the hits in the coverage report.
 
 Then:
 - Skip roles already in `jobs`, matching on the employer's job URL or company plus role.
@@ -300,6 +332,7 @@ Before the summary, every job that is `hot=true` and has no `applications` row g
 - Drafts with placeholders are fine at this point. Their Items to confirm go in the summary email.
 
 ### 9. Wrap up and summary email to Xavier
+- **Mentor update (weekly, 31 Oct 2026):** if the latest `automation_log` row with `kind='mentor_update'` is 7 or more days old, run `mentor-update.md` now. It queues the updates to Tim and Stuart for approval, and they appear under "Waiting for your approval" below.
 - Log one `other` / `done` row titled `Sweep summary`, with counts: new jobs, Easy Apply prepped, emails drafted, follow-ups drafted, PhD drafts, replies found (Gmail and LinkedIn), feed posts scanned, connection-post hits and career-site hits.
 - **Send Xavier a summary email**, to **iamxaviersojan@gmail.com only**:
   - Compose it as a **new** Gmail message from his own account.
