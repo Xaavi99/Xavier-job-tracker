@@ -20,7 +20,13 @@ The three person folders, `profile/` and `.env.local` are gitignored (personal d
 5. **Browser:** only that person's Chrome profile and Gmail (below). Never read or send from another person's account, even when it is signed in to the same Chrome.
 6. Summary emails go only to that person's `summaryEmailTo`, from their own Gmail.
 
-## Browser check (every sweep and every `/send-approved` batch)
+## Learning from rejections
+Each person has `<person>/learnings.md`. `/improve-loop <person>` writes it every day from their own rejection emails and a test application.
+- Every sweep reads its **Rules now in force** before screening jobs, and skips or down-tiers roles the rules rule out.
+- `/tailor-application` applies the rules to every CV and letter.
+- Its **What we are missing** list is a set of questions for the person; never invent the answers.
+
+## Browser check (every sweep, every `/send-approved` batch and every `/improve-loop`)
 Read the person's `chrome` block in `people.json`.
 - **`chrome` is null:** no Gmail, LinkedIn, messages, Easy Apply or summary email. Run the public job search only, and say so in the report.
 - **Otherwise:**
@@ -36,4 +42,7 @@ Read the person's `chrome` block in `people.json`.
 - Close every tab you opened before finishing.
 
 ## Scheduled runs
-`C:\Users\sicil\tools\run-sweep.ps1 -Person <person>` is run by Task Scheduler (tasks "Xavier job sweep", "Sicily job sweep" and "Shamna job sweep"). It shares `job-lock.ps1`, so only one Claude job runs at a time on this 8 GB PC.
+`C:\Users\sicil\tools\run-sweep.ps1 -Person <person> [-Job improve-loop]` is run by Task Scheduler:
+- **Sweeps:** "Xavier job sweep" (03:00, 09:00, 15:00, 21:00), "Sicily job sweep" (07:00), "Shamna job sweep" (12:00).
+- **Learning loops:** "Sicily improve loop" (08:30), "Xavier improve loop" (10:30), "Shamna improve loop" (13:30).
+Logs go to `C:\Users\sicil\job-logs\<person>-<job>-<stamp>.log`. It shares `job-lock.ps1`, so only one Claude job runs at a time on this 8 GB PC.

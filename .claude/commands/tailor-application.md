@@ -33,6 +33,7 @@ curl "https://nthonxtycsyplkmpwjrh.supabase.co/rest/v1/jobs?select=*&or=(company
   If no person owns `$PROFILE`, stop and say so.
 - From here on, read and write only `$PROFILE_DIR/` and `$PERSON/applications/`. Never draw a fact from another person's folder.
 - Read `$PROFILE_DIR/background.md` and `$PROFILE_DIR/voice-notes.md` (needed for every track). Sicily also has `sicily.md`, her master data, which wins on any conflict.
+- Read `$PERSON/learnings.md` if it exists. It is written by `/improve-loop` from this person's rejections. Its **Rules now in force** apply to this application on top of everything below, and go to every drafting, scoring and review subagent. If a rule conflicts with a hard rule in this file (no fabrication, placeholders, no em dash), the hard rule wins.
 
 ## 1. Use the job row
 Use `jd_text`, `link` and **`track`** from the row matched in step 0. If `jd_text` is empty (e.g. an old seed row from before this field existed), fetch the `link` and extract the actual requirements yourself before continuing.
