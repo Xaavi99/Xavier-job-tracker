@@ -16,7 +16,6 @@
         "profileDirectory": "Profile 2",
         "deviceId": "aba2eb1b-d2d3-459c-b898-d6a1d3bdb674",
         "gmail": "iamxaviersojan@gmail.com",
-        "gmailIndex": 0,
         "linkedinSlug": "xavier-sojan-7549b3144"
       },
       "summaryEmailTo": "iamxaviersojan@gmail.com",
@@ -37,13 +36,12 @@
         "profileDirectory": "Profile 1",
         "deviceId": "6fc69a8e-b5d2-4335-b4f2-4151976aa69f",
         "gmail": "sicilysojan@gmail.com",
-        "gmailIndex": 1,
         "linkedinSlug": "sicily-sojan"
       },
       "summaryEmailTo": "sicilysojan@gmail.com",
       "letterSender": "sicily",
       "filePrefix": "Sicily_Sojan_",
-      "notes": "Her Chrome profile also has Xavier's Gmail at u/0. Never use it."
+      "notes": "Her Chrome profile also has Xavier's Gmail signed in. Always open Gmail with ?authuser=sicilysojan@gmail.com and never use his account."
     },
     "shamna": {
       "name": "Shamna K",
@@ -57,7 +55,7 @@
       "summaryEmailTo": "kshamna16@gmail.com",
       "letterSender": "shamna",
       "filePrefix": "Shamna_K_",
-      "notes": "No Chrome profile on this PC yet: her sweep runs public search only, with no Gmail, LinkedIn or summary email. To switch it on, add a chrome block like the others (profileDirectory, deviceId, gmail kshamna16@gmail.com, gmailIndex, linkedinSlug shamna-k-997281198)."
+      "notes": "No Chrome profile on this PC yet: her sweep runs public search only, with no Gmail, LinkedIn or summary email. To switch it on, add a chrome block like the others (profileDirectory, deviceId, gmail kshamna16@gmail.com, linkedinSlug shamna-k-997281198)."
     }
   }
 }

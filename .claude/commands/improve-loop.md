@@ -12,10 +12,11 @@ Below, `<person>` is the person, `<P>` is their `people.json` entry, and `<profi
 ## 0. Window and browser
 - **Window:** the `created_at` of the last `automation_log` row with `title='Improve loop'` and `profile` in `<profiles>`. If there is none, use 30 days ago.
 - **Browser:** run the Browser check in `CLAUDE.md` for `<person>`. Only the Gmail check matters here.
-  - If it fails, or `chrome` is null (Shamna for now), skip steps 1 and 6 and say so in the report.
+  - If it fails, or `chrome` is null (Shamna for now), skip only steps 1 and 6, the Gmail steps. **Still run steps 2 to 5** (learnings, test application, checks and fixes): they need no browser. A wrong account showing is the reason to stop browser work, not the whole loop. Say what was skipped at the top of the report.
+  - If the browser check fails because of the setup itself (wrong account at a `u/` slot, extension not connected, device id not found), record it under "Workflow fixes made" as an open item with what you saw, so it gets fixed.
 
 ## 1. Harvest rejections from their Gmail
-Search their own Gmail (`u/<gmailIndex>`) since the window, with both searches:
+Search their own Gmail (the `u/<N>` found by the Browser check, opened with `?authuser=`) since the window, with both searches:
 - `(unfortunately OR regret OR "not been selected" OR "not selected" OR "other candidates" OR "not moving forward" OR "not be progressing" OR unsuccessful OR "no longer under consideration") after:<YYYY/MM/DD>`
 - `("careful consideration" OR "decided to pursue" OR "other applicants" OR "position has been filled" OR "not shortlisted" OR "not a match" OR "did not select" OR "not progress") after:<YYYY/MM/DD>`
 

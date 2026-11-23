@@ -32,7 +32,7 @@ Read the person's `chrome` block in `people.json`.
 - **Otherwise:**
   1. Run `powershell -File C:/Users/sicil/tools/open-chrome.ps1 -Person <person>`. It opens a window in their Chrome profile on their Gmail. It prints `NO CHROME PROFILE` when they have none.
   2. Call `list_connected_browsers`, then `select_browser` with their `deviceId`. If `deviceId` is null, try each connected browser in turn until check 3 passes, then write that id into `people.json`.
-  3. Open `https://mail.google.com/mail/u/<gmailIndex>/`. The page title must contain their `gmail`.
+  3. Open `https://mail.google.com/mail/?authuser=<gmail>`. Gmail redirects to `/mail/u/<N>/` for that account, and the page title must contain their `gmail`. Use that `<N>` for every Gmail URL for the rest of the run. Never use a fixed `u/` number: the order changes whenever an account signs in or out (on 23 Nov 2026 Sicily's Chrome swapped to u/0 = Sicily, u/1 = Xavier).
   4. Open `https://www.linkedin.com/in/me/`. It must resolve to `/in/<linkedinSlug>/`. If `linkedinSlug` is null, record the slug it resolves to in `people.json` once check 3 has passed.
   5. Each check gates only its own steps:
      - **Gmail check fails:** skip every Gmail step, including the summary email.
