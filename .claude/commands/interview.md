@@ -3,12 +3,12 @@ description: Prepare for an interview on a tracked job, then draft the follow-up
 argument-hint: <company name or job id> [after]
 ---
 
-Interview support for one job in the active profile's tracker (`$PROFILE`, from `.active-profile`). Target: $ARGUMENTS. Match the job the same way as `tailor-application.md` step 1. If the arguments include `after`, skip to **After the interview**.
+Interview support for one tracked job. Target: $ARGUMENTS. Find the job and its person exactly as in `tailor-application.md` step 0 (the job's `profile` decides `$PERSON` and `$PROFILE_DIR` through `people.json`), and follow the never-mix rules in `CLAUDE.md`. If the arguments include `after`, skip to **After the interview**.
 
-Use only facts from `profile/$PROFILE/cv.md`, `background.md`, the job's `applications` row (the CV and letter actually sent) and `voice-notes.md`. No em dash anywhere.
+Use only facts from `$PROFILE_DIR/cv.md`, `background.md`, the job's `applications` row (the CV and letter actually sent) and `voice-notes.md`. No em dash anywhere.
 
 ## Before the interview
-Write `applications/<job folder>/interview-prep.md` with:
+Write `$PERSON/applications/<job folder>/interview-prep.md` with:
 1. **Their top requirements** (from the JD, in its words), each with the one story from the sent CV that proves it. Tell each story outcome first in plain language (what changed, with a number if there is one), then the method, so a non-specialist on the panel can follow it.
 2. **Likely hard questions** on the gaps in the requirement map, with honest answers built on the closest real evidence.
 3. **When you don't know:** say so plainly ("I don't know yet, but I'll find out"), note the question, and answer it by email the same day. Keep a running list of these in the prep file.

@@ -1,13 +1,13 @@
 ---
-description: Search for new matching roles/studentships across all three tracks and add them to the job tracker
-argument-hint: "[industry|europe|phd] (optional — omit to run all three)"
+description: Search for new matching roles/studentships across all three tracks and add them to one person's job tracker
+argument-hint: "<xavier|sicily|shamna> [industry|europe|phd] (track optional, omit to run all three)"
 ---
 
-Run the job discovery pipeline for the active profile's (`$PROFILE`, from `.active-profile`) job tracker across its tracks. Argument: $ARGUMENTS — if one of `industry`/`europe`/`phd` is given, run only that track; otherwise run all three that have a defined scope (see step 0 — a profile may not use all three). Do this yourself step by step — do not skip steps or ask for confirmation mid-way unless something is actually ambiguous.
+Run the job discovery pipeline for one person's job tracker across its tracks. Argument: $ARGUMENTS. The first word is the person (`xavier`, `sicily` or `shamna`); if it is missing, ask who it is for rather than guessing. If one of `industry`/`europe`/`phd` follows, run only that track; otherwise run all three that have a defined scope (see step 0, a profile may not use all three). Do this yourself step by step, and do not skip steps or ask for confirmation mid-way unless something is actually ambiguous.
 
 ## 0. Load context
-- Read `.active-profile` to get `$PROFILE` (if the file is missing, `$PROFILE` is `uk`). Every `profile/...` path below means `profile/$PROFILE/...`. If `profile/$PROFILE/` doesn't exist, stop and tell the user to run `/switch-profile` to pick a valid one.
-- Read `profile/$PROFILE/background.md` **in full** — this is the only source of truth for this profile's target roles, domain, and location scope per track. Some profiles don't use all three tracks (a track section may say "not used for this profile" — skip it, don't invent a scope for it). Read `profile/$PROFILE/cv.md` (industry/europe) and `profile/$PROFILE/cv-phd.md` (phd) if that track is in scope. If a needed CV file still contains only placeholder text, warn the user at the end but continue using `background.md` alone.
+- Resolve the person in `people.json` and follow the never-mix rules in `CLAUDE.md`. Set `$PROFILE` = their `defaultDbProfile` (for Xavier's `europe` track use `europe`, for his `phd` track `phd`; for Sicily's `phd` track `sicily-phd`), and `$PROFILE_DIR` = `dbProfiles[$PROFILE]`. Read and write only that person's folder and rows.
+- Read `$PROFILE_DIR/background.md` **in full** — this is the only source of truth for this profile's target roles, domain, and location scope per track. Some profiles don't use all three tracks (a track section may say "not used for this profile" — skip it, don't invent a scope for it). Read `$PROFILE_DIR/cv.md` (industry/europe) and `$PROFILE_DIR/cv-phd.md` (phd) if that track is in scope. If a needed CV file still contains only placeholder text, warn the user at the end but continue using `background.md` alone.
 - Read `.env.local` for `SUPABASE_SERVICE_ROLE_KEY`. If it's empty, stop and tell the user to complete `SETUP.md` step 5 first.
 
 ## 1. Fetch existing tracker rows (for dedupe)
@@ -20,9 +20,9 @@ Filtered to `$PROFILE` — each profile's tracker is independent, so the same ex
 
 ## 2. Discovery subagents (one per track being run)
 For each track actually in scope for `$PROFILE` (per `background.md` — skip any track that file says isn't used for this profile), launch a `general-purpose` Agent (fresh, not a fork) with a self-contained prompt containing:
-- The full text of that track's section from `profile/$PROFILE/background.md` — target roles, seniority, domain, and location scope all come from there, not from any assumption baked into this command.
+- The full text of that track's section from `$PROFILE_DIR/background.md` — target roles, seniority, domain, and location scope all come from there, not from any assumption baked into this command.
 - Instruction: search general boards (LinkedIn Jobs, Indeed, Glassdoor) plus whichever sector-specific boards, national job boards, or company career pages are actually relevant to the domain and locations described in that section — pick boards suited to the industry and geography named there (e.g. a UK offshore-wind search and an India-based refining/asset-integrity search call for entirely different boards; use judgement, don't default to one profile's boards for another). For a `phd` track, search FindAPhD, jobs.ac.uk, and university department funding/studentship pages instead of general job boards — location is secondary to research fit there.
-- **Company career pages before job boards.** Roles often appear on the employer's own site first. Start with the target employer list in `profile/$PROFILE/target-employers.md` (if it doesn't exist yet, build it from `background.md` and the employers already in the tracker, save it, and tell the user), check each employer's careers page directly, then move on to the boards.
+- **Company career pages before job boards.** Roles often appear on the employer's own site first. Start with the target employer list in `$PROFILE_DIR/target-employers.md` (if it doesn't exist yet, build it from `background.md` and the employers already in the tracker, save it, and tell the user), check each employer's careers page directly, then move on to the boards.
 - **Recency.** Prioritise roles posted in the last week and note the posted date in `jd_text`. A strong match that is a week or more old is still worth adding, especially in niche fields; never drop a Tier A role for age alone, only when it is closed.
 - **Anonymous listings** ("confidential client", "leading operator", recruiter ads with no employer): search a distinctive sentence from the ad in quotes. It often finds the employer's own posting, sometimes with more detail or a different salary range. If found, record the real employer and link to their posting; keep the recruiter link in `notes`.
 - **Source.** Return a `source` for every candidate: `company site`, `job board (<name>)`, `referral (<name>)` or `recruiter (<agency>)`.
@@ -34,7 +34,7 @@ Each agent returns a structured list per candidate: `role, company, location, li
 Drop any candidate matching an existing row from step 1 by `link`, or by `(company, role, track)` if the link differs but both match closely.
 
 ## 4. Fit-scoring
-For each remaining new candidate, compare its `jd_text` against the relevant profile file(s) — `profile/$PROFILE/background.md` + `cv.md` for `industry`/`europe`, `background.md` + `cv-phd.md` for `phd`. Assign:
+For each remaining new candidate, compare its `jd_text` against the relevant profile file(s) — `$PROFILE_DIR/background.md` + `cv.md` for `industry`/`europe`, `background.md` + `cv-phd.md` for `phd`. Assign:
 - `tier`: `A` (strong direct match), `B` (adjacent/plausible fit), `C` (stretch/loosely related)
 - `notes`: one grounded sentence explaining *why*, referencing the profile's actual background from `background.md`'s "Why this person is a fit" section — real, specific facts (past roles, certifications, concrete project results) — not generic filler.
 

@@ -165,7 +165,7 @@ alter table applications
   add column if not exists profile text not null default 'uk';
 ```
 
-`/find-jobs` and `/tailor-application` read the active profile from `.active-profile` (see `/switch-profile`) and tag every row they insert with it. `index.html` has a "Who's using this?" profile picker driven by a single `PROFILES` array (id/avatar/label/title/tab/tracks) that renders the picker buttons and branding — add a new entry there for any profile beyond `uk`/`shamna`/`phd`/`europe`/`graduate-roles`/`daniel-may`.
+Each person (Xavier, Sicily, Shamna) has their own folder and database profiles, listed in `people.json` (see `CLAUDE.md`). `/tailor-application` takes the person from the job's own `profile`, and `/find-jobs` takes the person as its first argument. `index.html` has a "Who's using this?" profile picker driven by a single `PROFILES` array (id/avatar/label/title/tab/tracks) that renders the picker buttons and branding — add a new entry there for any profile beyond `uk`/`shamna`/`phd`/`europe`/`graduate-roles`/`daniel-may`.
 
 ## 4c. Deadline sorting
 
