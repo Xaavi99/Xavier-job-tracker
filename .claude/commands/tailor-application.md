@@ -174,3 +174,7 @@ Update the markdown files and the `applications` row, re-run the ATS score if an
 - [ ] File names follow the convention. Upload format: .docx for corporate ATS portals (Workday, Oracle, SuccessFactors, Taleo) unless they ask for PDF; PDF for email, LinkedIn Easy Apply and university portals.
 
 Finish with a short note on anything the user could still strengthen.
+
+## Learned fixes
+- **23 Nov 2026 (Xavier, EDF test; from `/improve-loop`):** after step 0, check the job against the person's **Rules now in force** that screen jobs (level, adjacent sector without a named proof, Europe without sponsorship, and so on). If one rules it out, stop before drafting and tell the user which rule and why, unless they asked to build it anyway. In test mode, build it and report the screening result.
+- **23 Nov 2026 (Xavier rule 2, Sicily rule 4):** a person's own rules override this file's tailoring style instructions, such as the step 2 line that makes the headline the JD's job title exactly, or section order. They never override the hard rules: no fabrication, the placeholder gate, no em dash, the never-mix rules.
