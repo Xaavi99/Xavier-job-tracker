@@ -25,6 +25,7 @@ Each person has `<person>/learnings.md`. `/improve-loop <person>` writes it ever
 - Every sweep reads its **Rules now in force** before screening jobs, and skips or down-tiers roles the rules rule out.
 - `/tailor-application` applies the rules to every CV and letter.
 - Its **What we are missing** list is a set of questions for the person; never invent the answers.
+- **At the start of every interactive session,** check each `<person>/learnings.md` for items marked `**Open, needs applying:**`. Scheduled runs can't edit `.claude/commands/`, so they leave those fixes for you. Tell the user what is waiting, apply each one that is sound, and relabel it `Applied <date>`.
 
 ## Browser check (every sweep, every `/send-approved` batch and every `/improve-loop`)
 Read the person's `chrome` block in `people.json`.

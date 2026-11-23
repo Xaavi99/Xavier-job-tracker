@@ -91,6 +91,8 @@ For every FAIL:
    - **Shared workflow bug** (a step skipped, wrong file or path, wrong letterhead, a check that doesn't run): edit the command file, adding or adjusting the smallest instruction. Put new lines under a `## Learned fixes` heading at the end of the file you change, with the date and the evidence. Never weaken the hard rules (approval before sending, no fabrication, no em dash, never mix, the placeholder gate).
    - **Missing fact:** add a question to "What we are missing". Never fill it in yourself.
 3. Record every fix under "Workflow fixes made" in `<person>/learnings.md`: what failed, the cause, the file changed and the change.
+   - **Scheduled runs cannot edit `.claude/commands/`** (Claude Code protects it). Do not try to work around that. Instead, write the exact change as an item starting `**Open, needs applying:**`, giving the file, the old text and the new text, and list it in the review email. The next interactive session applies it (see `CLAUDE.md`) and changes the label to `Applied <date>`.
+   - Files outside `.claude/` (the person's learnings and profile notes, `C:\Users\sicil\tools\*.py`) can be fixed directly. After changing a build script, rebuild any of the person's PDFs from the last 14 days that the bug affected, and say which.
 4. Re-run only the failing part of the test once and re-grade it. If it still fails, report it as open; don't loop.
 5. Clean up: keep the last 5 `_test` folders for this person and delete older ones.
 
