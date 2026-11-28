@@ -204,3 +204,12 @@ SUPABASE_SERVICE_ROLE_KEY=<paste here>
 ```
 
 This key is only used by `/find-jobs` and `/tailor-application` running locally in Claude Code — it never goes into `index.html` or the public site.
+
+## Per-person access (28 Nov 2026)
+
+Each login sees only its own trackers, enforced in the database:
+
+- Table `public.user_access` (user_id, email, person, profiles text[], see_all). Xavier has `see_all = true`; Shamna `{shamna}`; Sicily `{sicily,sicily-phd}`. A login with no row sees nothing.
+- Function `public.can_see(profile)` (security definer). Every policy on `jobs`, `applications`, `automation_log`, `courses` and `target_companies` is now `can_see(profile)` for select, insert, update and delete. The sweeps use the service role key, which bypasses row level security, so they are unaffected.
+- Auth settings: public sign-up is disabled; Site URL and the redirect allow list are the GitHub Pages URL.
+- New person: create the user in Supabase Auth (Admin API, `email_confirm: true`, no password), add a `user_access` row, then generate a magic link (`/auth/v1/admin/generate_link`, type `magiclink`, redirect to the Pages URL) and send it to them. The link signs them in and asks them to choose their own password. Supabase's built-in email only reaches team members, so the link is sent by hand.

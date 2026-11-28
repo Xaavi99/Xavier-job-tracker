@@ -119,6 +119,7 @@
   .login-card input{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);padding:8px 10px;font-family:var(--font-body);font-size:13px;outline:none}
   .login-card input:focus{border-color:var(--accent)}
   .login-error{font-size:11px;color:var(--red);font-family:var(--font-mono);min-height:14px}
+  .login-note{font-size:12px;color:var(--muted);line-height:1.5}
   .profile-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:200}
   .profile-screen-inner{display:flex;flex-direction:column;align-items:center;gap:2rem}
   .profile-screen-inner h2{font-size:20px;font-weight:500;color:var(--text)}
@@ -366,6 +367,26 @@
     </div>
     <div class="login-error" id="login-error"></div>
     <button type="submit" class="btn btn-accent" style="justify-content:center">Sign in</button>
+    <div class="login-note">First time here? Open the sign-in link you were emailed, then choose your password.</div>
+  </form>
+</div>
+
+<!-- After signing in from an emailed link: choose the password used from then on -->
+<div class="login-screen hidden" id="setpw-screen">
+  <form class="login-card" id="setpw-form">
+    <h2>Choose your password</h2>
+    <div class="login-note" id="setpw-who"></div>
+    <div>
+      <label for="setpw-new">New password</label>
+      <input type="password" id="setpw-new" required minlength="8" autocomplete="new-password">
+    </div>
+    <div>
+      <label for="setpw-confirm">Type it again</label>
+      <input type="password" id="setpw-confirm" required minlength="8" autocomplete="new-password">
+    </div>
+    <div class="login-error" id="setpw-error"></div>
+    <button type="submit" class="btn btn-accent" style="justify-content:center">Save password</button>
+    <button type="button" class="seen-link" onclick="finishSetPassword()">Skip for now</button>
   </form>
 </div>
 
@@ -868,7 +889,7 @@ function personBadge(name) {
 }
 
 function renderProfileGrid() {
-  document.getElementById('profile-grid-people').innerHTML = PEOPLE.map(x => `
+  document.getElementById('profile-grid-people').innerHTML = allowedPeople().map(x => `
       <button class="profile-card person-card" onclick="showPerson('${x.name}')">
         <div class="profile-avatar">${esc(x.avatar)}</div>
         <div class="person-text">
@@ -893,6 +914,7 @@ function renderPersonView() {
   const masters = MASTER_CVS.filter(m => m.person === name);
   const trackers = mine.filter(p => p.group !== 'focus');
   document.getElementById('person-h2').textContent = person ? person.fullName : name;
+  document.querySelector('#person-view .person-back').classList.toggle('hidden', !!soloPerson());
   document.getElementById('person-mark-seen').classList.toggle('hidden', !newCountFor(name));
   document.getElementById('profile-grid-focus').innerHTML =
     mine.filter(p => p.group === 'focus').map(p => card(p, true)).join('');
@@ -1092,7 +1114,7 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
   try {
     const data = await authRequest('password', { email, password });
     setSession({ access_token: data.access_token, refresh_token: data.refresh_token, expires_at: Date.now() + (data.expires_in * 1000) });
-    showProfileScreen();
+    if (await loadAccess()) showProfileScreen();
   } catch(err) {
     errEl.textContent = 'Sign in failed — check your email and password';
   }
@@ -1328,7 +1350,8 @@ function showProfileScreen() {
   // Leaving a view counts as having seen what it showed.
   if (!document.getElementById('app').classList.contains('hidden')) markViewSeen();
   const cur = PROFILES.find(x => x.id === currentProfile);
-  if (cur && cur.person && !document.getElementById('app').classList.contains('hidden')) showPerson(cur.person); else showPeople();
+  if (soloPerson()) showPerson(soloPerson());
+  else if (cur && cur.person && !document.getElementById('app').classList.contains('hidden')) showPerson(cur.person); else showPeople();
   document.getElementById('login-screen').classList.add('hidden');
   document.getElementById('app').classList.add('hidden');
   document.getElementById('profile-screen').classList.remove('hidden');
@@ -2606,14 +2629,106 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
 
+// ── WHO IS SIGNED IN ──────────────────────────────────────────────────────────
+// Each login has a row in `user_access`: Xavier sees everyone; Shamna and Sicily
+// see only their own trackers. The database enforces this (row level security),
+// so this part only decides what the menus show.
+let myAccess = null;
+
+function allowedPeople() {
+  if (!myAccess) return [];
+  return myAccess.see_all ? PEOPLE : PEOPLE.filter(p => p.name === myAccess.person);
+}
+function soloPerson() { return myAccess && !myAccess.see_all ? myAccess.person : null; }
+
+async function loadAccess() {
+  try {
+    const rows = await sbFetch('user_access?select=person,profiles,see_all,email');
+    myAccess = (rows && rows[0]) || null;
+  } catch (e) {
+    myAccess = null;
+  }
+  if (!myAccess) {
+    clearSession();
+    showLogin();
+    document.getElementById('login-error').textContent = 'This account has no tracker yet. Ask Xavier to add you.';
+    return false;
+  }
+  const allowed = PROFILES.filter(p => allowedPeople().some(x => x.name === p.person)).map(p => p.id);
+  if (!allowed.includes(currentProfile)) currentProfile = allowed[0] || 'hot';
+  renderProfileGrid();
+  return true;
+}
+
+// Emailed sign-in links land here with the session in the address (#access_token=…).
+function takeSessionFromLink() {
+  if (!location.hash || location.hash.length < 2) return null;
+  const h = new URLSearchParams(location.hash.slice(1));
+  const clean = () => history.replaceState(null, '', location.pathname + location.search);
+  if (h.get('error_description')) {
+    clean();
+    return { error: h.get('error_description').replace(/\+/g, ' ') };
+  }
+  if (!h.get('access_token')) return null;
+  setSession({
+    access_token: h.get('access_token'),
+    refresh_token: h.get('refresh_token'),
+    expires_at: Date.now() + (Number(h.get('expires_in')) || 3600) * 1000
+  });
+  clean();
+  return { type: h.get('type') || 'magiclink' };
+}
+
+function showSetPassword() {
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('profile-screen').classList.add('hidden');
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('setpw-who').textContent = 'Signed in as ' + (myAccess && myAccess.email || '')
+    + '. Choose a password so you can sign in on the installed app and other devices.';
+  document.getElementById('setpw-screen').classList.remove('hidden');
+}
+function finishSetPassword() {
+  document.getElementById('setpw-screen').classList.add('hidden');
+  showProfileScreen();
+}
+document.getElementById('setpw-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const a = document.getElementById('setpw-new').value;
+  const b = document.getElementById('setpw-confirm').value;
+  const err = document.getElementById('setpw-error');
+  err.textContent = '';
+  if (a.length < 8) { err.textContent = 'Use at least 8 characters'; return; }
+  if (a !== b) { err.textContent = 'The two passwords do not match'; return; }
+  try {
+    const s = getSession();
+    const res = await fetch(SB_URL + '/auth/v1/user', {
+      method: 'PUT',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + s.access_token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: a })
+    });
+    if (!res.ok) { const d = await res.json().catch(() => ({})); throw new Error(d.msg || d.error_description || 'failed'); }
+    document.getElementById('setpw-new').value = document.getElementById('setpw-confirm').value = '';
+    showToast('Password saved');
+    finishSetPassword();
+  } catch (ex) {
+    err.textContent = 'Could not save: ' + ex.message;
+  }
+});
+
 // ── INIT ──────────────────────────────────────────────────────────────────────
 (async function init() {
   ensureSeen();
   if (!isStandalone() && isIOS) showInstallButtons(true);
-  renderProfileGrid();
+  const link = takeSessionFromLink();
+  if (link && link.error) {
+    showLogin();
+    document.getElementById('login-error').textContent = 'That sign-in link has expired or was already used. Ask for a new one.';
+    return;
+  }
   const ok = await trySession();
-  if (ok) { showProfileScreen(); }
-  else { showLogin(); }
+  if (!ok) { showLogin(); return; }
+  if (!(await loadAccess())) return;
+  if (link) showSetPassword(); else showProfileScreen();
 })();
 </script>
 </body>
