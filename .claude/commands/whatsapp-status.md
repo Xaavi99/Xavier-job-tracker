@@ -1,41 +1,39 @@
 ---
-description: Post a status update for Xavier, Shamna and Sicily to the "Job Tracker" WhatsApp group (runs about 1 hour after each sweep)
+description: Post a status update for Xavier, Shamna and Sicily to the "Job Tracker" WhatsApp group (London PC, 10:30, 16:30 and 22:30 UK time)
 ---
 
 # /whatsapp-status
 
-Xavier asked for this on 28 Nov 2026. The sweeps run on the home PC, which has no WhatsApp. They write to Supabase, push to GitHub and send summary emails. This PC reads those results and posts one status message per person to the WhatsApp group **Job Tracker**, which Xavier created for the three of them.
+Xavier asked for this on 28 Nov 2026. The sweeps run on Sicily's PC (IST), which has no WhatsApp. They write to Supabase and push to GitHub. This London PC turns those results into one message per person and posts them to the WhatsApp group **Job Tracker**, which Xavier created for the three of them.
 
-The only thing this command sends is these status messages, to that one group. It never messages anyone else, never replies to group members, never applies to jobs and never sends emails.
+Xavier set up this group as the shared place for all three reports. That makes the group the agreed exception to the CLAUDE.md "never mix" rule about where results go. Everything else in that rule still applies.
 
-## 1. Collect the new information
-1. Run `git -C repo pull --ff-only`, so the commands and app code match the home PC.
-2. Run `PYTHONIOENCODING=utf-8 python -I tools/status_report.py --hours 24` from `C:\Users\iamxa\OneDrive\Apps\Projects\job`.
-   - It reads Supabase, so it already includes everything the sweeps wrote.
-   - It prints three messages separated by `-----`.
-3. Check Gmail in Xavier's Chrome profile (browser e87bb2a0-709b-49c8-8de5-cda1498ff1d9) for today's sweep summary emails:
-   - Xavier: "Job sweep …"
-   - Shamna: her summary
-   - Sicily: her summary
-   If an email mentions something the database doesn't show, add **one** short line to that person's message. Examples: an interview invite, a rejection, a recruiter reply. Never paste email bodies.
+**Run times:** 10:30, 16:30 and 22:30 UK time. SCHEDULE.md explains why. In British Summer Time, keep the same UK clock times only if SCHEDULE.md says so.
 
-## 2. Write the messages
-- One message per person, in the order Xavier, Shamna, Sicily. Use the script output as the base.
-- Keep each message under about 15 lines. Plain text, *bold* for the name line, no em dashes.
-- If a person has nothing new since the last post, send one line: `*Name* · no change since last update (tracked N, applied N)`.
-- Never include passwords, links to CVs, salary figures or private notes.
+The only thing this command sends is these messages, to that one group. It never messages anyone else, never replies to members, never applies and never emails.
 
-## 3. Post to WhatsApp
-1. Open https://web.whatsapp.com in Xavier's Chrome profile and open the chat named exactly **Job Tracker**.
-2. Before pasting anything, confirm the chat header says "Job Tracker". If it doesn't, stop.
-3. Paste each message into the composer with a `paste` ClipboardEvent, so the line breaks survive. Then click the button with aria-label "Send".
-4. Read back the last rows to confirm all three messages went out.
+## 1. Collect
+1. Run `git -C repo pull --ff-only`. Then read `repo/SCHEDULE.md` in case the times or sources changed.
+2. From `C:\Users\iamxa\OneDrive\Apps\Projects\job`, run `python -I tools/status_report.py`. It prints three messages separated by `-----`. It already covers:
+   - everything since the last post (new jobs judged by id)
+   - whether a `Sweep summary` row arrived
+   - interviews, hot jobs, deadlines and approvals waiting
+3. Don't read anyone's Gmail for this. The database is the source.
 
-## 4. Log it
-Insert one `automation_log` row:
-- kind `other`, status `done`
-- run_id `whatsapp-status-YYYYMMDD-HHMM`
-- title "WhatsApp status update"
-- details: the counts posted for each person
+## 2. Messages
+- Send the script output as it is, one message per person, in the order Xavier, Shamna, Sicily.
+- If a person's message says 0 new roles, 0 applied and "no new sweep yet", shorten it to: `*Name* · no change since last update (tracked N, applied N)`.
+- No em dashes. Never include passwords, CV links, salary figures or private notes.
 
-If WhatsApp Web asks for a QR re-link, or the group can't be found, log status `failed` with the reason and stop. Don't try anything else.
+## 3. Post
+1. Open https://web.whatsapp.com in Xavier's Chrome (browser e87bb2a0-709b-49c8-8de5-cda1498ff1d9). Open the chat named exactly **Job Tracker**.
+2. Check the header reads "Job Tracker". If it doesn't, stop.
+3. For each message, paste it into `#main footer div[contenteditable="true"]` with a `paste` ClipboardEvent, so the line breaks survive. Then click `#main footer button[aria-label="Send"]`.
+4. Read back the last rows to confirm all three went out.
+
+## 4. Log
+After a successful send, run `python -I tools/status_report.py --log`. It reprints the messages and writes the `automation_log` row, including `maxjob=`, which the next run uses as its starting point.
+
+**If WhatsApp Web needs a QR re-link or the group is missing:**
+- Don't run `--log`, so the next run still covers this period.
+- Write a `failed` row with the reason, then stop.
