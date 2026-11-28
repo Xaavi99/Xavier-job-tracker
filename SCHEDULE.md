@@ -26,6 +26,8 @@ Runs usually take 5 to 15 minutes, and up to 30 minutes. Only one job runs at a 
 
 If only one report a day is wanted, send it at 10:30 GMT.
 
+For `/whatsapp-status` ("about 1 hour after each sweep"), schedule it at **10:30, 16:30 and 22:30 GMT**. These three cover all nine runs, and none of them catches a run halfway through. Use a window that reaches back to the previous post rather than a fixed 24 hours, or each update repeats the last one.
+
 ## Where the results are
 In Supabase `automation_log`. Each finished sweep writes one row with `title='Sweep summary'`, and each improve loop one row titled `Improve loop`. Filter by `profile`:
 - Xavier: `uk`, `europe`, `graduate-roles`, `phd`
