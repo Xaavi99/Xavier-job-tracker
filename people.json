@@ -51,11 +51,16 @@
       },
       "defaultDbProfile": "shamna",
       "sweep": "/shamna-sweep",
-      "chrome": null,
+      "chrome": {
+        "profileDirectory": "Profile 3",
+        "deviceId": "d627ff1c-47e8-448a-af8e-28fe9ac1afc8",
+        "gmail": "kshamna16@gmail.com",
+        "linkedinSlug": "shamna-k-997281198"
+      },
       "summaryEmailTo": "kshamna16@gmail.com",
       "letterSender": "shamna",
       "filePrefix": "Shamna_K_",
-      "notes": "No Chrome profile on this PC yet: her sweep runs public search only, with no Gmail, LinkedIn or summary email. To switch it on, add a chrome block like the others (profileDirectory, deviceId, gmail kshamna16@gmail.com, linkedinSlug shamna-k-997281198)."
+      "notes": "Chrome profile added 28 Nov 2026 (Profile 3); Gmail and LinkedIn checks passed that day."
     }
   }
 }

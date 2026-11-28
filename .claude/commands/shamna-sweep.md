@@ -26,12 +26,9 @@ This sweep runs on Sicily's PC (`C:\Users\sicil`, moved here 23 Nov 2026). **Run
 
 **Then read `shamna/learnings.md`** (written daily by `/improve-loop shamna` from rejection emails). Apply its **Rules now in force** when screening jobs (skip or down-tier what they rule out) and pass them to every application you prepare. Its **What we are missing** questions go in the summary email until answered. If a rule conflicts with a hard rule here, the hard rule wins.
 
-**There is no Chrome profile for her on this PC yet** (`people.json` has `chrome: null`). Until one is added:
-- skip step 1 (her Gmail), every LinkedIn step that needs her login (messages, Open to Work, Easy Apply search) and the step 5 summary email;
-- run the public search only (LinkedIn guest search, Naukri and the company and board pages in step 2), and prepare applications as usual;
-- put "Shamna: public search only, no Chrome profile on this PC" at the top of the chat report.
+**Her Chrome profile is `Profile 3` on this PC (added 28 Nov 2026)**, signed in to kshamna16@gmail.com and her LinkedIn. The checks are: the Gmail title reads `kshamna16@gmail.com`, and `linkedin.com/in/me/` resolves to `/in/shamna-k-997281198/` (**SHAMNA K, Asset Integrity Engineer at Quest Global**). Both passed on 28 Nov 2026. Never draft or send from any other account. If a check fails, skip only the steps it gates (see the Browser check) and run the public search as usual.
 
-When her Chrome profile exists (signed in to kshamna16@gmail.com and her LinkedIn, Claude extension connected), add its `chrome` block to `people.json`. The checks are then: the Gmail title reads `kshamna16@gmail.com`, and `linkedin.com/in/me/` resolves to `/in/shamna-k-997281198/` (**SHAMNA K, Asset Integrity Engineer at Quest Global**). Never draft or send from any other account.
+**First run with her Gmail (28 Nov 2026 onward):** her inbox has not been read since about 8 Oct, so the first run's step 1 window is the last 30 days, not 7. Reconcile it against the tracker before searching: she applies on her own (see below).
 
 **Her LinkedIn state (8 Oct 2026):** Open to Work is **Recruiters only** (keep it that way, she is employed), locations **India, United Arab Emirates, Saudi Arabia, Qatar, Oman**, all three of on-site, hybrid and remote, start date "immediately, actively applying", notice period 90 days, negotiable (updated 26 Nov 2026), expected salary 10+ lakhs. Five locations is LinkedIn's maximum, so that list is the whole of "everywhere" it will hold; anything outside it is covered by searching directly rather than by her preferences. **Keep these default locations as they are: Xavier's location rotation (`applications/linkedin-daily-routine.md`) does not apply to Shamna. Never change her Open to Work locations** (decided 10 Oct 2026). She is **based in India** right now. 15 message threads. 34 pending invitations, several from integrity and static-equipment people worth accepting.
 
@@ -133,7 +130,7 @@ Before wrapping up, give every `hot=true` Shamna job with no `applications` row 
 
 Log one `other` / `done` row titled `Sweep summary` with `profile='shamna'` and the counts, and report in chat. Her sweep no longer adds a section to Xavier's summary email: the sweeps run separately (23 Nov 2026).
 
-**Send Shamna her own summary email** (Xavier's request, 11 Oct 2026). **Only once her Chrome profile is set up in `people.json`.** Until then, skip it and leave the summary in the `Sweep summary` row and the chat report. Never send it from Xavier's or Sicily's account.
+**Send Shamna her own summary email** (Xavier's request, 11 Oct 2026), from her own Chrome profile. If the Gmail check fails, skip it and leave the summary in the `Sweep summary` row and the chat report. Never send it from Xavier's or Sicily's account.
 - To **kshamna16@gmail.com only**, as a **new** Gmail message from her own account in her own Chrome profile.
 - Subject: `Your job sweep <DD Mon>: <N> new jobs, <M> to apply`.
 - Plain text, no em dash, only her jobs (never Xavier's), in these sections, each skipped if empty:
