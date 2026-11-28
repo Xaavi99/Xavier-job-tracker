@@ -10,10 +10,11 @@ Runs once a day for **one person**: $ARGUMENTS. If no person is given, stop and 
 Below, `<person>` is the person, `<P>` is their `people.json` entry, and `<profiles>` is the list of their `dbProfiles` keys. Use the Supabase service role key from `.env.local`.
 
 ## 0. Window and browser
-- **Window:** the `created_at` of the last `automation_log` row with `title='Improve loop'` and `profile` in `<profiles>`. If there is none, use 30 days ago.
+- **Window:** the `created_at` of the last `automation_log` row with `title='Improve loop'`, `profile` in `<profiles>` and `details` not starting `partial:`. If there is none, use 30 days ago.
 - **Browser:** run the Browser check in `CLAUDE.md` for `<person>`. Only the Gmail check matters here.
   - If it fails, or `chrome` is null (Shamna for now), skip only steps 1 and 6, the Gmail steps. **Still run steps 2 to 5** (learnings, test application, checks and fixes): they need no browser. A wrong account showing is the reason to stop browser work, not the whole loop. Say what was skipped at the top of the report.
   - If the browser check fails because of the setup itself (wrong account at a `u/` slot, extension not connected, device id not found), record it under "Workflow fixes made" as an open item with what you saw, so it gets fixed.
+- **One refused step never stops the loop.** If a search, fetch or tool call is refused (permission prompt, safety check, site error), note what was refused and why, and carry on with every later step using what you have. On 27 Nov 2026 Xavier's loop stopped after its second Gmail search was refused, and the test application, checks and review email never ran. Still write the `Improve loop` row, but start its `details` with `partial: <step refused>;` so the next run's window skips it and reads that mail again.
 
 ## 1. Harvest rejections from their Gmail
 Search their own Gmail (the `u/<N>` found by the Browser check, opened with `?authuser=`) since the window, with both searches:
@@ -109,4 +110,4 @@ Send a **new** Gmail from their own account to `<P>.summaryEmailTo` only, verify
 - Log it as `email` / `sent`, recipient `<P>.summaryEmailTo`, `profile` = their `defaultDbProfile`, title `Improve loop review email`.
 
 ## 7. Log and report
-Log one `other` / `done` row titled `Improve loop` with `profile` = their `defaultDbProfile` and `details` holding the counts: rejections found, rules added, changed and dropped, test score, fixes made and checks still open. Print a 5-line summary. Close every tab you opened.
+Log one `other` / `done` row titled `Improve loop` with `profile` = their `defaultDbProfile` and `details` holding the counts: rejections found, rules added, changed and dropped, test score, fixes made and checks still open. Print a 5-line summary. Then do the **tab cleanup** in `CLAUDE.md`.

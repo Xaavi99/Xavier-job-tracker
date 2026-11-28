@@ -41,7 +41,7 @@ For each remaining new candidate, compare its `jd_text` against the relevant pro
 Do this yourself directly (it's reasoning over text, not search) rather than spawning another subagent, unless the combined candidate list is large enough that batching through a subagent is clearly faster.
 
 ## 5. Insert new rows
-**The `jobs.id` column has no auto-increment default** — omitting it causes a `null value in column "id"` failure. First fetch the current max id, then assign each new row the next sequential integer yourself:
+**Insert with `python C:/Users/sicil/tools/sb_insert.py jobs <rows.json>`** (see **Database inserts** in `CLAUDE.md`). The `jobs.id` column has no auto-increment default, and the helper assigns the next free id itself, so leave `id` out of the rows. The older manual method, kept for reference:
 ```
 curl "https://nthonxtycsyplkmpwjrh.supabase.co/rest/v1/jobs?select=id&order=id.desc&limit=1" \
   -H "apikey: <service role key>" -H "Authorization: Bearer <service role key>"

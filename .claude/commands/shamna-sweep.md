@@ -22,7 +22,9 @@ Asset Integrity Engineer (static equipment) at Quest Global, just under 5 years 
 
 ## Browser, Gmail and LinkedIn: use her own Chrome profile
 
-This sweep runs on Sicily's PC (`C:\Users\sicil`, moved here 23 Nov 2026). **Run the Browser check in `CLAUDE.md` for `shamna` first**, and follow the never-mix rules there: only `shamna/` files, only `profile='shamna'` rows, never Xavier's or Sicily's Chrome or Gmail.
+This sweep runs on Sicily's PC (`C:\Users\sicil`, moved here 23 Nov 2026). **Run the Browser check in `CLAUDE.md` for `shamna` first**, and follow the never-mix rules there: only `shamna/` files, only `profile='shamna'` rows, never Xavier's or Sicily's Chrome or Gmail. Pace every LinkedIn call by **LinkedIn pacing** in `CLAUDE.md` (4 to 5 seconds apart, about 60 per run, back off on a 429 and carry on with the other sources), and finish with the **tab cleanup** there, even if the run stops early.
+
+**Then read `shamna/learnings.md`** (written daily by `/improve-loop shamna` from rejection emails). Apply its **Rules now in force** when screening jobs (skip or down-tier what they rule out) and pass them to every application you prepare. Its **What we are missing** questions go in the summary email until answered. If a rule conflicts with a hard rule here, the hard rule wins.
 
 **There is no Chrome profile for her on this PC yet** (`people.json` has `chrome: null`). Until one is added:
 - skip step 1 (her Gmail), every LinkedIn step that needs her login (messages, Open to Work, Easy Apply search) and the step 5 summary email;

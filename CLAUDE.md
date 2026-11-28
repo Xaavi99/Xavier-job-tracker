@@ -31,19 +31,35 @@ Each person has `<person>/learnings.md`. `/improve-loop <person>` writes it ever
 Read the person's `chrome` block in `people.json`.
 - **`chrome` is null:** no Gmail, LinkedIn, messages, Easy Apply or summary email. Run the public job search only, and say so in the report.
 - **Otherwise:**
-  1. Run `powershell -File C:/Users/sicil/tools/open-chrome.ps1 -Person <person>`. It opens a window in their Chrome profile on their Gmail. It prints `NO CHROME PROFILE` when they have none.
-  2. Call `list_connected_browsers`, then `select_browser` with their `deviceId`. If `deviceId` is null, try each connected browser in turn until check 3 passes, then write that id into `people.json`.
-  3. Open `https://mail.google.com/mail/?authuser=<gmail>`. Gmail redirects to `/mail/u/<N>/` for that account, and the page title must contain their `gmail`. Use that `<N>` for every Gmail URL for the rest of the run. Never use a fixed `u/` number: the order changes whenever an account signs in or out (on 23 Nov 2026 Sicily's Chrome swapped to u/0 = Sicily, u/1 = Xavier).
+  1. Call `list_connected_browsers`. If their `deviceId` is listed, `select_browser` it. Don't open a Chrome window: their profile is already running.
+  2. If `deviceId` is null or not listed (the id changes when the extension reconnects), try each connected browser in turn with check 3, closing that browser's tab before moving on, and write the id that passes into `people.json`. Only if none passes, run `powershell -File C:/Users/sicil/tools/open-chrome.ps1 -Person <person>` (it opens one blank window in their Chrome profile, or prints `NO CHROME PROFILE`) and try again. Never run it twice in one run.
+  3. Call `tabs_context_mcp` with `createIfEmpty: true` and use the **one** tab it gives you for the whole run: Gmail, LinkedIn, searches and the summary email all navigate in this tab. In it, open `https://mail.google.com/mail/?authuser=<gmail>`. Gmail redirects to `/mail/u/<N>/` for that account, and the page title must contain their `gmail`. Use that `<N>` for every Gmail URL for the rest of the run. Never use a fixed `u/` number: the order changes whenever an account signs in or out (on 23 Nov 2026 Sicily's Chrome swapped to u/0 = Sicily, u/1 = Xavier).
   4. Open `https://www.linkedin.com/in/me/`. It must resolve to `/in/<linkedinSlug>/`. If `linkedinSlug` is null, record the slug it resolves to in `people.json` once check 3 has passed.
   5. Each check gates only its own steps:
      - **Gmail check fails:** skip every Gmail step, including the summary email.
      - **LinkedIn check fails or hits a sign-in wall:** skip every logged-in LinkedIn step (messages, Open to Work, Easy Apply, feed) and use the public guest search instead. Never type a password or sign in for them.
      Put "browser check failed: <which>" at the top of the report. If the wrong account shows (another person's), stop all browser work for this run.
-- If a screenshot times out or the page reports a 0x0 viewport, the window is minimised: open a fresh tab with `tabs_create_mcp` and carry on there.
-- Close every tab you opened before finishing.
+- **Tabs:** open a second tab only when a step needs two pages at once, and close it as soon as that step is done. If a screenshot times out or the page reports a 0x0 viewport, the window is minimised: open a fresh tab with `tabs_create_mcp`, close the old one, and carry on in the new one.
+- **Tab cleanup, before finishing (always, even when the run stops early or a step fails):** call `tabs_context_mcp` and close every tab in your group with `tabs_close_mcp`. A Gmail tab with a compose window open shows a "Leave page?" prompt and won't close (25 Nov 2026): confirm "Message sent" first, or discard the draft, then close it. Never close tabs outside your group; they belong to the person. Each run used to leave a Gmail window open, and the pile-up ran this 8 GB PC out of memory (fixed 28 Nov 2026).
+
+## LinkedIn pacing (every sweep, every person)
+All three people's sweeps run from this PC, so LinkedIn sees them as one visitor: the public `jobs-guest` endpoints are limited by internet connection, not by account. Sicily's 7:00 sweep on 28 Nov 2026 hit HTTP 429 after about 23 back-to-back calls and stopped.
+- **Pace:** wait 4 to 5 seconds between LinkedIn calls (search pages, `jobPosting/<id>`, `typeaheadHits`, logged-in pages). Never fire calls in a loop without the wait, and never run them in parallel.
+- **Budget:** at most about 60 LinkedIn calls per run. Spend them on the best leads first: alert-email roles, then the person's main search strings, then the wider loops.
+- **Call less:** drop job ids already in `jobs.link` before fetching a description; fetch descriptions only for titles that pass the first screen; search back only to the run's window (`f_TPR=r<seconds since the window start>`, at least `r86400`), not a fixed week; read the LinkedIn job alert emails in Gmail before searching, since they list roles without any LinkedIn call.
+- **On a 429 or error page:** wait 60 seconds and try once; on a second failure wait 5 minutes and try once more. If it still fails, stop using LinkedIn for this run and **carry on with every other step** (Naukri, Indeed, careers pages, PhD boards, tailoring, summary). List the roles left unread in the report and read them first next run. Never treat a LinkedIn block as a reason to end the sweep.
+- **Logged-in pages are not a way round it.** Reading descriptions in the signed-in tab counts against the person's own account; use it only for a handful of roles, slowly. A restricted account costs more than a missed role.
 
 ## Scheduled runs
 `C:\Users\sicil\tools\run-sweep.ps1 -Person <person> [-Job improve-loop]` is run by Task Scheduler:
 - **Sweeps:** "Xavier job sweep" (03:00, 09:00, 15:00, 21:00), "Sicily job sweep" (07:00), "Shamna job sweep" (12:00).
 - **Learning loops:** "Sicily improve loop" (08:30), "Xavier improve loop" (10:30), "Shamna improve loop" (13:30).
 Logs go to `C:\Users\sicil\job-logs\<person>-<job>-<stamp>.log`. It shares `job-lock.ps1`, so only one Claude job runs at a time on this 8 GB PC.
+- A scheduled run ends the moment you stop replying, so never finish while an Agent you started is still running: wait for its result, then finish the step. Run Agents in the foreground in scheduled runs.
+- Xavier's sweeps each run the core steps plus one rotating block (`run-sweep.ps1` passes `block=<name>` by the hour; see **Run plan** in `xavier-sweep.md`), so every step runs at least once a day.
+
+## Tailoring in scheduled runs
+Every CV and letter a sweep prepares goes through the full `tailor-application.md` method, including the ATS scorer and critical-review agents. **Never estimate an ATS score yourself or skip the review to save time.** Prepare fewer instead, and leave the rest first in line for the next run. A set without a real score and review doesn't count as prepared. From 23 to 28 Nov 2026 most sweeps estimated the score and skipped the review.
+
+## Database inserts
+Insert every row with `python C:/Users/sicil/tools/sb_insert.py <table> <rows.json>` (one object or a list). It prints the new ids. Never put `id` in a row: the helper assigns it, catching up the id counter on `automation_log` and `applications` and using max(id) + 1 on `jobs`, which has no counter. Runs that set ids by hand kept the `automation_log` counter behind from 25 to 27 Nov 2026, so every plain insert failed.
