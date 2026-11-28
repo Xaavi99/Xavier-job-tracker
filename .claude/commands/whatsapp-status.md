@@ -13,7 +13,7 @@ Xavier set up this group as the shared place for all three reports. That makes t
 The only thing this command sends is these messages, to that one group. It never messages anyone else, never replies to members, never applies and never emails.
 
 ## 1. Collect
-1. Run `git -C repo pull --ff-only`. Then read `repo/SCHEDULE.md` in case the times or sources changed.
+1. Run `git -C repo pull --ff-only origin main` (the home PC pushes to `main`; a plain pull follows the checked-out branch and misses it). Then read `repo/SCHEDULE.md` in case the times or sources changed.
 2. From `C:\Users\iamxa\OneDrive\Apps\Projects\job`, run `python -I tools/status_report.py`. It prints three messages separated by `-----`. It already covers:
    - everything since the last post (new jobs judged by id)
    - whether a `Sweep summary` row arrived
