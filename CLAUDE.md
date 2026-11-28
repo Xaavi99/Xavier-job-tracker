@@ -60,6 +60,8 @@ Logs go to `C:\Users\sicil\job-logs\<person>-<job>-<stamp>.log`. It shares `job-
 
 ## Tailoring in scheduled runs
 Every CV and letter a sweep prepares goes through the full `tailor-application.md` method, including the ATS scorer and critical-review agents. **Never estimate an ATS score yourself or skip the review to save time.** Prepare fewer instead, and leave the rest first in line for the next run. A set without a real score and review doesn't count as prepared. From 23 to 28 Nov 2026 most sweeps estimated the score and skipped the review.
+- **Writing is always done on Opus.** Sweeps run on Sonnet to search, but every drafting, ATS, revision and review agent is launched with `model: "opus"` (step 2 of `tailor-application.md`). Never write or edit a CV or letter in the sweep's own Sonnet context, beyond applying the reviewer's listed fixes. Quality comes before volume (28 Nov 2026).
+- **Deadlines first:** prepare hot jobs that close soonest before newer finds.
 
 ## Database inserts
 Insert every row with `python C:/Users/sicil/tools/sb_insert.py <table> <rows.json>` (one object or a list). It prints the new ids. Never put `id` in a row: the helper assigns it, catching up the id counter on `automation_log` and `applications` and using max(id) + 1 on `jobs`, which has no counter. Runs that set ids by hand kept the `automation_log` counter behind from 25 to 27 Nov 2026, so every plain insert failed.
