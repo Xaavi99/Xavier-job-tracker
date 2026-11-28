@@ -12,17 +12,17 @@ You run unattended every 6 hours (Windows Task Scheduler) for **Xavier Sojan**, 
 
 ## Run plan: core every run, one block per run (28 Nov 2026)
 Trying every step in every run never worked: from 23 to 28 Nov every sweep stopped after Gmail, messages and the UK search, and the steps after that never ran once. So each run does the **core**, plus **one block**, in full.
-- **Core, every run:** steps 0, 1, 2, 2b (Open to Work and the UK LinkedIn search, but not the Indeed bullet), 3, 8b and 9.
+- **Core, every run:** steps 0, 1, 2, 2b (Open to Work and the UK LinkedIn search, but not the Indeed bullet), 3, 3c, 8b and 9.
 - **The block** comes from `block=<name>` in the arguments. Without one (an interactive run), use the hour now: before 06:00 `europe-phd`, before 12:00 `boards`, before 18:00 `feed`, otherwise `careers`.
 
   | Block | Scheduled run | Steps |
   |---|---|---|
-  | `europe-phd` | 03:00 | 3b Europe loop, 8 PhD |
-  | `boards` | 09:00 | the Indeed bullet in 2b, 6b More ways to find jobs |
+  | `europe-phd` | 03:00 | 3b Europe loop, the Europe part of 3c, 8 PhD |
+  | `boards` | 09:00 | the Indeed bullet in 2b, 6b More ways to find jobs, 6c Google Jobs |
   | `feed` | 15:00 | 4 Home feed, 5 Connection posts |
   | `careers` | 21:00 | 6 Company career pages, 7 Follow-ups |
 
-- **Order:** 0, 1, 2, 2b, 3 (screen and add jobs, but tailor nothing yet), then the block, then 8b, then 9. The block runs before tailoring so it can't be squeezed out.
+- **Order:** 0, 1, 2, 2b, 3 and 3c (screen and add jobs, but tailor nothing yet), then the block, then 8b, then 9. The block runs before tailoring so it can't be squeezed out.
 - **Block window:** a block runs once a day, so its steps look back to the last of Xavier's `Sweep summary` rows (same profile filter as step 0) whose `details` start `block=<same name>`, or 7 days, whichever is shorter. Core steps keep using **since** (step 0).
 - **Finishing the block is the point of the run.** Report a block step as not run only when it was blocked (bot check, sign-in wall, site down, LinkedIn back-off), and name the reason. Start the `Sweep summary` `details` with `block=<name>;`.
 
@@ -179,6 +179,32 @@ Search LinkedIn Jobs for the past week (`f_TPR=r604800`, skipping IDs already in
 - In the summary email, list Easy Apply items under **Ready to apply**, early ones first. Each line ends with how old the posting is and the applicant count, so Xavier can approve the batch in one reply with `/send-approved`.
 - If it's an external application: set `hot=true`, plus `hot_reason` and `action_needed` (what Xavier must do, which CV to use). Early external roles get "EARLY: apply today" at the start of `action_needed`.
 
+### 3c. Junior and internship roles (Xavier, 3 Nov 2026; core, every run)
+Junior roles and internships are main targets for Xavier. Graduate schemes rank lower, because his Graduate Visa ends in December 2027 (see memory `feedback_xavier_graduate_low_priority`).
+- **Search:** use the LinkedIn guest search with the experience-level filter `f_E`:
+  - **Internships:** `f_E=1`, over the past month (`f_TPR=r2592000`).
+  - **Entry level:** `f_E=2`, over the past 2 weeks (`f_TPR=r1209600`).
+  - **UK keyword strings** (geoId 101165590), with both filters, up to 3 to 4 pages. To stay inside the LinkedIn budget, run strings 1 and 2 in the 03:00 and 15:00 runs and strings 3 to 5 in the 09:00 and 21:00 runs (28 Nov 2026); the 2-week and 1-month windows mean nothing is missed:
+    1. `"offshore wind" OR "wind farm" OR "wind turbine" OR renewables`
+    2. `reliability OR integrity OR inspection OR "condition monitoring" OR "asset management" OR maintenance`
+    3. `subsea OR marine OR offshore OR naval OR "oil and gas" OR cable`
+    4. `(energy OR engineering OR asset) AND (analyst OR data OR modelling OR performance)`
+    5. `"mechanical engineer" OR "project engineer" OR "engineering intern" OR "junior engineer"`
+  - **Europe (block `europe-phd` only):** once each for the Netherlands, Denmark, Germany, Norway and Ireland with `f_E=1,2`, using string 1 plus `subsea OR "asset integrity" OR reliability`.
+  - Tested 3 Nov 2026: 15 searches returned 398 cards, of which 263 were new.
+- **Screen:**
+  - Read the full description of each candidate, and drop the ones that fail any of these:
+    - **Undergraduate placements:** "12-month placement", "year in industry" and "Bachelors intern" posts need a current student, and he finished his MSc in 2025.
+    - **Vetting:** SC or DV clearance, or a UK-passport requirement.
+    - **Language:** postings written in Dutch, German, Danish or Norwegian.
+    - **Licence:** a driving licence required (note it as a gap only if the role is otherwise very strong).
+    - **Technician roles** needing GWO, rope access or more than 2 years' hands-on work.
+  - Keep junior, assistant, associate, entry-level and paid internship roles in his fields: asset health and risk, reliability, condition monitoring, integrity, offshore wind operations and control rooms, marine and offshore operations, and energy performance analysis.
+- **Track:**
+  - Add each fit with `hot=true`. Write the source as `job board (LinkedIn junior/intern search)` and list the gaps honestly.
+  - Build materials as in step 8b: never claim hands-on skills he does not have (for example vibration analysis or a CMMS).
+  - In the summary, count junior and intern hits separately in the coverage report.
+
 ### 3b. Europe loop (block `europe-phd`)
 Added 10 Oct 2026 to cover more jobs. Run the same guest-feed search as step 2b, past week, for each location below, with the scope strings S1 and S2 at country level and S1 at hub level (S2 brings in the onshore analysis roles that Ørsted, RWE, Vattenfall and Equinor post in Copenhagen, Hamburg, Rotterdam and Oslo, often in English).
 - **Countries:**
@@ -279,15 +305,26 @@ Check these employers' own career sites directly, because many roles never reach
 
 ### 6b. More ways to find jobs (added 19 Oct 2026, block `boards`)
 LinkedIn and Indeed alone miss many roles. Run these in every `boards` run unless marked otherwise, all with the eligibility screen in **Offshore wind scope**:
-- **Google Jobs** (gathers Totaljobs, Reed, CV-Library, Glassdoor, company sites and niche boards in one place). In Chrome, search `offshore wind jobs`, `offshore wind analyst jobs UK`, `wind farm engineer jobs UK` and `renewable energy graduate engineer UK`, open the jobs panel, filter to the past week and read the listings. Click through to the employer's own posting and record that as the link and source. Pace it like a person: at most 6 searches.
+- **Google Jobs:** run it once only, through step 6c (`/google-jobs`).
 - **Company job systems, searched directly** with web search: `site:myworkdayjobs.com "offshore wind"`, `site:boards.greenhouse.io wind`, `site:jobs.lever.co "offshore wind"`, `site:jobs.smartrecruiters.com "offshore wind"`, `site:teamtailor.com "offshore wind"`, `site:apply.workable.com wind`, each also with `analyst`. These surface company-site roles that never reach LinkedIn.
 - **UK boards LinkedIn misses:** Energy Jobline (energyjobline.com, renewables section), Totaljobs, Reed, CV-Library, Bright Network and TargetJobs (graduate), and the government's Find a Job service (findajob.dwp.gov.uk). Use WebFetch where the page is public; otherwise Chrome. Never bypass a bot check.
-- **Process and nuclear boards** (added 22 Oct 2026): The Chemical Engineer jobs (jobs.thechemicalengineer.com, reliability and integrity sections), IET engineering jobs (engineering-jobs.theiet.org), Nuclear Institute jobs (jobs.nuclearinst.com), IMarEST Nexus jobs board (members only, Xavier's login), and Google Jobs with `reliability engineer refinery UK`, `reliability engineer chemical plant UK` and `integrity engineer nuclear UK` (inside the 6-search limit, rotating).
+- **Process and nuclear boards** (added 22 Oct 2026): The Chemical Engineer jobs (jobs.thechemicalengineer.com, reliability and integrity sections), IET engineering jobs (engineering-jobs.theiet.org), Nuclear Institute jobs (jobs.nuclearinst.com), and IMarEST Nexus jobs board (members only, Xavier's login).
 - **KTP associate posts** (ktp-uk.org/opportunities) and **jobs.ac.uk research assistant or associate posts** in wind O&M, reliability and data: salaried, MSc-level, and they suit the dissertation directly. Track them with `track='industry'`.
 - **Specialist recruiters** (offshore wind is often filled through agencies): Taylor Hopkinson, NES Fircroft, Airswift, Brunel, Spencer Ogden and Hays Energy. Check their offshore wind or renewables job pages. For an anonymous ad, find the real employer as in hard rule 5.
 - **Job alert emails Xavier can set up** (weekly, first sweep after Monday): if Gmail shows no alerts from a board in the last 14 days, add a line to the summary suggesting the exact alert to create there with strings S1 and S2. Never create accounts or alerts yourself.
 - **New projects hiring** (monthly): read offshore wind news for projects that reached a final investment decision, construction or first power in the last month, and for new O&M bases (Grimsby, Lowestoft, Great Yarmouth, Montrose, Wick, Barrow, Blyth, Hull). Add the owner and O&M contractor to the step 6 rotation for 3 months, because O&M teams are hired before first power.
 - **Coverage report:** count new eligible roles per source (LinkedIn, Indeed, Google Jobs, company job systems, boards, recruiters, KTP or jobs.ac.uk, feed, career pages). Put the counts in the summary, so sources that never produce anything can be dropped and strong ones searched harder.
+
+Then:
+- Skip roles already in `jobs`, matching on the employer's job URL or company plus role.
+- Screen honestly, as in step 3. For fits, add a `jobs` row with `apply_url` set to the career-site link, `hot=true`, `hot_reason` and `action_needed`, and log `job_found`.
+- If a site needs a login or blocks automated access, note it in the summary and move on. Never create accounts.
+
+### 6c. Google Jobs search in Chrome (Xavier, 2 Nov 2026; block `boards`)
+Run the `/google-jobs` skill in every `boards` run: follow `.claude/commands/google-jobs.md` (Xavier's method, taught 5 Nov 2026) in the person's own Chrome. It holds the steps, wording rules and screening.
+- **Search titles come from the master CVs**, read fresh each run as the skill describes. Don't keep a separate title list in this file.
+- Use only Google's Jobs tab, with the skill's 2-week date rule, and run at most 8 searches.
+- Screen as in step 3, record the source as `job board (Google Jobs via <source>)` and count the hits in the coverage report.
 
 Then:
 - Skip roles already in `jobs`, matching on the employer's job URL or company plus role.
@@ -359,5 +396,6 @@ Before the summary, every job that is `hot=true` and has no `applications` row g
     7. **Skipped:** one line on what was screened out and why.
     8. **Coverage:** new eligible roles per source and per role family (O&M and asset, onshore analysis, project and planning, entry routes), from step 6b.
   - Verify the To field contains only his address before sending, then log it as `email` / `sent` with recipient iamxaviersojan@gmail.com and title `Sweep summary email`.
+- **Mentor update (weekly, 31 Oct 2026):** if the latest `automation_log` row with `kind='mentor_update'` is 7 or more days old, run `mentor-update.md` now. It queues the updates to Tim and Stuart for approval, and they appear under "Waiting for your approval" below.
 - Shamna's and Sicily's sweeps run on their own (23 Nov 2026) and send their own summaries. Never add their jobs to his email or send theirs from here.
 - Print a 5-line summary to stdout.

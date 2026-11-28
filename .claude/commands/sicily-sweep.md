@@ -49,7 +49,7 @@ She may apply on her own, so reconcile every application email against the track
 ### 2. Search, India first
 
 **Start with her own feeds every run (added 30 Oct 2026, Xavier).** All of these are candidates for an application, screened with the same rules below:
-1. **Naukri**, logged in as her in Chrome Profile 1: the "Recommended jobs" page (`naukri.com/mnjuser/recommendedjobs`, every tab: profile, preferences, similar, applies), her saved job alerts, the "Jobs you may be interested in" list on the homepage, and recruiter messages in the Naukri inbox. Then a Naukri search for the titles below, sorted by date, freshness 7 days. Roles applied on Naukri are `hot=true` with `action_needed` naming the Naukri apply link and the CV file; she or Xavier presses Apply (never auto-apply, and never use Naukri's "Apply to similar" bulk button). Her current and expected CTC are not on file yet: if a Naukri apply form demands them, stop and add the role to Hot Jobs instead.
+1. **Naukri**, logged in as her in Chrome Profile 1: the "Recommended jobs" page (`naukri.com/mnjuser/recommendedjobs`, every tab: profile, preferences, similar, applies), her saved job alerts, the "Jobs you may be interested in" list on the homepage, and recruiter messages in the Naukri inbox. Then a Naukri search for the titles below, sorted by date, freshness 7 days. Roles applied on Naukri are `hot=true` with `action_needed` naming the Naukri apply link and the CV file; she or Xavier presses Apply (never auto-apply, and never use Naukri's "Apply to similar" bulk button). Her CTC (Xavier, 30 Oct 2026): current 5 LPA (500000), expected 8 LPA (800000), notice 30 days.
 2. **LinkedIn recommended jobs**, logged in as her: `linkedin.com/jobs/collections/recommended/`, "Top job picks for you", "Because you viewed" and her job alert results (`linkedin.com/jobs/collections/` saved searches), plus a past-week posts search for hiring posts ("hiring legal associate", "hiring IP associate", "legal counsel opening").
 3. **Every alert email** found in step 1.
 
@@ -91,7 +91,7 @@ LinkedIn geoIds: India 102713980, Bangalore 105214831. Resolve Kochi, Delhi and 
 - High Court law clerk notifications.
 
 **Screen honestly:**
-- Skip roles that require registration as a patent agent or trademark agent, admission outside India, a language she does not have, or 5+ years of PQE. **Note 1 to 3 years asked as a gap, do not skip.**
+- Skip roles that require registration as a patent agent or trademark agent, admission outside India, or a language she does not have. **Never skip on years of experience** (Xavier, 30 Oct 2026: "3 to 10 is ok, just send"): note the years asked as a gap and apply.
 - Skip litigation-only chambers roles unless Xavier says she wants courtroom practice.
 - Skip unpaid internships and "stipend-only" associate posts; she is past that stage.
 - For each fit, add a `jobs` row with tier, honest gap notes and `apply_url`, and log `job_found`.
