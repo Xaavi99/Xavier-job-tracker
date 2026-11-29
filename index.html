@@ -3127,6 +3127,54 @@ document.getElementById('setpw-form').addEventListener('submit', async e => {
   }
 });
 
+// ── BACK GESTURE ──────────────────────────────────────────────────────────────
+// The app is one page, so a back swipe used to close it from anywhere. While there
+// is something to go back from (a pop-up, a tracker, a person's page), keep one extra
+// history entry; a back swipe pops it, and we step up one level instead. Only the
+// front page (or a signed-in person's own page) lets the swipe close the app.
+const BACK_LAYERS = [
+  ['install-sheet', () => closeInstallSheet()],
+  ['add-role-modal', () => closeAddRoleModal()],
+  ['materials-modal', () => closeMaterials()],
+  ['master-cv-modal', () => closeMasterCv()]
+];
+const isShown = id => { const el = document.getElementById(id); return !!el && !el.classList.contains('hidden'); };
+
+function navDepth() {
+  if (BACK_LAYERS.some(([id]) => isShown(id))) return 3;
+  if (isShown('app')) return 2;
+  if (isShown('profile-screen') && isShown('person-view') && !soloPerson()) return 1;
+  return 0;
+}
+
+let skipNextPop = false;
+function syncBackGuard() {
+  const guarded = !!(history.state && history.state.backGuard);
+  if (navDepth() > 0 && !guarded) history.pushState({ backGuard: true }, '');
+  else if (navDepth() === 0 && guarded) { skipNextPop = true; history.back(); }
+}
+
+window.addEventListener('popstate', () => {
+  if (skipNextPop) { skipNextPop = false; return; }
+  const layer = BACK_LAYERS.find(([id]) => isShown(id));
+  if (layer) layer[1]();
+  else if (isShown('app')) showProfileScreen();
+  else if (navDepth() === 1) showPeople();
+  syncBackGuard();
+});
+
+// Every way into or out of a level updates the guard, whether by tap or by swipe.
+['showPerson', 'showPeople', 'chooseProfile', 'showProfileScreen', 'openMasterCv', 'closeMasterCv',
+ 'openMaterials', 'closeMaterials', 'openAddRoleModal', 'closeAddRoleModal', 'openInstallSheet', 'closeInstallSheet']
+  .forEach(name => {
+    const fn = window[name];
+    window[name] = function (...args) {
+      const out = fn.apply(this, args);
+      if (out && typeof out.then === 'function') out.then(syncBackGuard, syncBackGuard); else syncBackGuard();
+      return out;
+    };
+  });
+
 // ── INIT ──────────────────────────────────────────────────────────────────────
 (async function init() {
   ensureSeen();
