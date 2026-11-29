@@ -1,32 +1,25 @@
 # Run schedule, for the London PC
 
-Written 28 Nov 2026 for the Claude on Xavier's London PC, which sends sweep reports to WhatsApp, so it can time its runs to pick up the results from Sicily's PC.
+Written 28 Nov 2026 (schedule cut to once a day on 29 Nov) for the Claude on Xavier's London PC, which sends sweep reports to WhatsApp, so it can time its runs to pick up the results from Sicily's PC.
 
 **Sicily's PC runs on India Standard Time (IST, GMT+5:30).** Every time in `CLAUDE.md` and the Task Scheduler is IST. The GMT times below are for UK winter. From 28 Mar 2027 (British Summer Time) add one hour to the UK times, because India has no daylight saving.
 
 ## When each run finishes
 Runs usually take 5 to 15 minutes, and up to 30 minutes. Only one job runs at a time, so a run can wait up to an hour for the one before it. Allow **one hour from the start** before reading results.
 
-| Run | Starts (IST) | Starts (GMT) | Results safe to read from (GMT) |
-|---|---|---|---|
-| Xavier sweep | 03:00 | 21:30 (day before) | 22:30 |
-| Sicily sweep | 07:00 | 01:30 | 02:30 |
-| Sicily improve loop | 08:30 | 03:00 | 04:00 |
-| Xavier sweep | 09:00 | 03:30 | 04:30 |
-| Xavier improve loop | 10:30 | 05:00 | 06:00 |
-| Shamna sweep | 12:00 | 06:30 | 07:30 |
-| Shamna improve loop | 13:30 | 08:00 | 09:00 |
-| Xavier sweep | 15:00 | 09:30 | 10:30 |
-| Xavier sweep | 21:00 | 15:30 | 16:30 |
+| Run | How often | Starts (IST) | Starts (GMT) | Results safe to read from (GMT) |
+|---|---|---|---|---|
+| Sicily sweep | daily | 07:00 | 01:30 | 02:30 |
+| Sicily improve loop | every 2 days, from 30 Nov | 08:30 | 03:00 | 04:00 |
+| Xavier sweep | daily | 09:00 | 03:30 | 04:30 |
+| Xavier improve loop | every 2 days, from 30 Nov | 10:30 | 05:00 | 06:00 |
+| Shamna sweep | daily | 12:00 | 06:30 | 07:30 |
+| Shamna improve loop | every 2 days, from 29 Nov | 13:30 | 08:00 | 09:00 |
 
-## Recommended WhatsApp report times (GMT)
-- **10:30: the main daily report.** By then all three people's sweeps and improve loops for the day are done, including Xavier's 03:30 and 09:30 sweeps.
-- **16:30:** Xavier's 15:30 sweep.
-- **22:30:** Xavier's 21:30 sweep (logged as the next day's 03:00 IST run).
+Changed 29 Nov 2026 to save usage: Xavier's sweep went from four runs a day (03:00, 09:00, 15:00, 21:00 IST) to one, and the improve loops from daily to every 2 days. About 5 Claude runs a day in all, down from about 12. Xavier's single run does the core search (looking back about 24 hours) plus one block, rotating by day: `europe-phd`, `boards`, `feed`, `careers`, starting with `europe-phd` on 29 Nov.
 
-If only one report a day is wanted, send it at 10:30 GMT.
-
-For `/whatsapp-status` ("about 1 hour after each sweep"), schedule it at **10:30, 16:30 and 22:30 GMT**. These three cover all nine runs, and none of them catches a run halfway through. Use a window that reaches back to the previous post rather than a fixed 24 hours, or each update repeats the last one.
+## WhatsApp report time (GMT)
+**Once a day at 10:30 GMT** (16:00 IST). Everyone's sweep and that day's improve loops have finished by then. The 16:30 and 22:30 GMT posts are no longer needed: no runs happen after 08:30 GMT. Use a window that reaches back to the previous post.
 
 ## Where the results are
 In Supabase `automation_log`. Each finished sweep writes one row with `title='Sweep summary'`, and each improve loop one row titled `Improve loop`. Filter by `profile`:

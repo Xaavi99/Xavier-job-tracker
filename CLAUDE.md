@@ -54,11 +54,11 @@ All three people's sweeps run from this PC, so LinkedIn sees them as one visitor
 
 ## Scheduled runs
 `C:\Users\sicil\tools\run-sweep.ps1 -Person <person> [-Job improve-loop]` is run by Task Scheduler:
-- **Sweeps:** "Xavier job sweep" (03:00, 09:00, 15:00, 21:00), "Sicily job sweep" (07:00), "Shamna job sweep" (12:00).
-- **Learning loops:** "Sicily improve loop" (08:30), "Xavier improve loop" (10:30), "Shamna improve loop" (13:30).
+- **Sweeps, daily:** "Sicily job sweep" (07:00), "Xavier job sweep" (09:00; four a day until 29 Nov 2026), "Shamna job sweep" (12:00).
+- **Learning loops, every 2 days** (daily until 29 Nov 2026; rejections don't arrive fast enough to need more): "Sicily improve loop" (08:30) and "Xavier improve loop" (10:30) from 30 Nov, "Shamna improve loop" (13:30) on the days in between, from 29 Nov.
 These times are **IST (GMT+5:30)**, this PC's clock. `SCHEDULE.md` gives them in GMT for the London PC, whose Claude sends the reports to WhatsApp; update it whenever a time changes. Logs go to `C:\Users\sicil\job-logs\<person>-<job>-<stamp>.log`. It shares `job-lock.ps1`, so only one Claude job runs at a time on this 8 GB PC.
 - A scheduled run ends the moment you stop replying, so never finish while an Agent you started is still running: wait for its result, then finish the step. Run Agents in the foreground in scheduled runs.
-- Xavier's sweeps each run the core steps plus one rotating block (`run-sweep.ps1` passes `block=<name>` by the hour; see **Run plan** in `xavier-sweep.md`), so every step runs at least once a day.
+- Xavier's daily sweep runs the core steps plus one block (`run-sweep.ps1` passes `block=<name>`, rotating by day; see **Run plan** in `xavier-sweep.md`), so every block runs every 4 days. About 5 Claude runs a day in all, down from about 12.
 
 ## Tailoring in scheduled runs
 Every CV and letter a sweep prepares goes through the full `tailor-application.md` method, including the ATS scorer and critical-review agents. **Never estimate an ATS score yourself or skip the review to save time.** Prepare fewer instead, and leave the rest first in line for the next run. A set without a real score and review doesn't count as prepared. From 23 to 28 Nov 2026 most sweeps estimated the score and skipped the review.
