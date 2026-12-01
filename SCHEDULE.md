@@ -33,5 +33,13 @@ Read every row created since the last report. New jobs are `kind='job_found'` ro
 
 Keep the never-mix rules in `CLAUDE.md`: each person's results go only to that person, unless they have agreed otherwise.
 
+## Usage limit: question for the London PC (2 Dec 2026)
+From 28 to 30 Nov, five runs on Sicily's PC stopped at the start with "You've hit your session limit". On 30 Nov the 5-hour window had opened at 04:30 IST (23:00 GMT on 29 Nov), when nothing was running on this PC. **Does the London PC use the same Claude account (iamxaviersojan@gmail.com)?** If it does, both PCs share one allowance. Please answer by adding a line here and pushing, and keep London's runs light:
+- Run the WhatsApp report on Sonnet.
+- Read only the `automation_log` rows it needs, with `select=` columns, not whole tables.
+- Avoid heavy runs between 01:30 and 08:30 GMT, when this PC's runs happen.
+
+This PC cut its own usage on 2 Dec: the ATS scorer moved to Sonnet, agent prompts are leaner, each sweep prepares at most 3 CV and letter sets, and the learning-loop tests run only when something has changed.
+
 ## Changing a time
 If either PC changes its schedule, update this file and push, so the other side can follow.
