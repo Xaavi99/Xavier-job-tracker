@@ -62,6 +62,8 @@ Updated by /improve-loop. Read by /tailor-application and /<person>-sweep.
 ```
 
 ## 3. Test application
+**Only when there is something to test (2 Dec 2026, to save usage):** run steps 3 and 4 only if this loop logged a new rejection, added or changed a rule, or made a workflow fix, or if no test has run for this person in the last 6 days (the newest `<person>/applications/_test/` folder). Otherwise skip both, and write "test skipped: nothing changed" in the report and the `Improve loop` row. A full test costs as much as a real application (several Opus agents), and repeating it on an unchanged workflow teaches nothing.
+
 Pick one job for the test, in this order:
 1. A rejection from step 1 whose JD is available. This shows whether today's workflow would have produced something better.
 2. Otherwise, the newest job in `<profiles>` with `jd_text`, status `Interested` and no application yet.
@@ -72,7 +74,7 @@ Run `tailor-application.md` on it end to end in **test mode**. Test mode differs
 - Build the draft PDFs with the person's `--sender` and file prefix, with `_TEST` added before `.pdf`.
 
 ## 4. Check the output
-Grade the test CV, letter and PDFs with a fresh `general-purpose` Agent. Give it the files, the JD, the person's profile folder, `people.json` and `<person>/learnings.md`. Each check gets PASS or FAIL with the quoted evidence:
+Grade the test CV, letter and PDFs with a fresh `general-purpose` Agent (`model: "opus"`, since it checks facts). Paste into its prompt the CV and letter text, the JD, the person's source CV and `background.md`, their `people.json` entry and only the **Rules now in force** section of `<person>/learnings.md`, plus the two PDF paths, which are the only files it may open. Each check gets PASS or FAIL with the quoted evidence:
 1. **Right person:** name, email, phone, letterhead and file prefix are all this person's, and no other person's details appear anywhere.
 2. **No fabrication:** every claim traces to their profile files.
 3. **Rules applied:** every rule in "Rules now in force" is followed.

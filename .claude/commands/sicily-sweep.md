@@ -13,7 +13,7 @@ The same engine as `/shamna-sweep`, run for **Sicily Sojan**. Her field is **law
 3. **No fabrication.** Use only facts from her profile files. She is an advocate enrolled with the Bar Council of Kerala (AIBE 2025). She is **not** a registered patent agent or trademark agent, and is **not** admitted anywhere outside India. No em dash anywhere.
 4. **Her contact details:** sicilysojan@gmail.com, +91 9446206494, linkedin.com/in/sicily-sojan. Never use Xavier's or Shamna's details on her material, and never send her applications from their addresses.
 5. **Avoid duplicates:** before adding a job, check `jobs` by link, or by company plus role, filtered to `profile=eq.sicily`. Source, anonymous-listing and recency rules are the same as `xavier-sweep.md` hard rule 5.
-6. **Per-run caps:** at most 6 new jobs, 3 application preps and 2 recruiter or firm emails, plus up to 3 new funded PhD positions (step 2b). Recommended (Tier A or B) LinkedIn Easy Apply fits are all prepared and queued, up to 8 per run. The early-applicant rule from `xavier-sweep.md` step 3 applies.
+6. **Per-run caps:** at most 6 new jobs, 3 application preps and 2 recruiter or firm emails, plus up to 3 new funded PhD positions (step 2b). Recommended (Tier A or B) LinkedIn Easy Apply fits are all tracked and queued for preparing, but at most **3 tailored sets per run in all**, Easy Apply and PhD included (cut from 8 on 2 Dec 2026 to stay inside the usage limit; the rest go first next run). The early-applicant rule from `xavier-sweep.md` step 3 applies.
 7. Tag every job row with `profile='sicily'` and `track='industry'`; funded PhD positions use `profile='sicily-phd'` and `track='phd'`. Her tracker views (**Sicily, Hot Jobs**, **Sicily, AI Automation** and **Sicily, Funded PhD**) are scoped by profile, so a mis-tagged row lands in someone else's view.
 
 ## Browser: her own Chrome profile
@@ -95,6 +95,7 @@ LinkedIn geoIds: India 102713980, Bangalore 105214831. Resolve Kochi, Delhi and 
 - Skip litigation-only chambers roles unless Xavier says she wants courtroom practice.
 - Skip unpaid internships and "stipend-only" associate posts; she is past that stage.
 - For each fit, add a `jobs` row with tier, honest gap notes and `apply_url`, and log `job_found`.
+- **Read the full posting before adding a row (added 28 Nov 2026, from the Corsearch test).** If the JD can only be read as a card or stub, fetch it first (one LinkedIn call, paced) or leave the role out. Never set hot=true or queue a CV from a stub JD. Skip roles whose posting says lawyers or legal qualifications are not wanted, and back-office or operations roles with no legal duty.
 
 ### 2b. Funded PhD positions, worldwide (added 30 Oct 2026, Xavier)
 Search the whole world for **funded** PhD positions and scholarships she can apply to with her LLM (Intellectual Property and Trade Law). Fit areas, strongest first: intellectual property (copyright, trademarks, Geographical Indications), technology and AI law and governance, competition law, trade law.

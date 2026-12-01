@@ -22,7 +22,7 @@ The three person folders, `profile/` and `.env.local` are gitignored (personal d
 
 ## Learning from rejections
 Each person has `<person>/learnings.md`. `/improve-loop <person>` writes it every day from their own rejection emails and a test application.
-- Every sweep reads its **Rules now in force** before screening jobs, and skips or down-tiers roles the rules rule out.
+- Every sweep reads its **Rules now in force** before screening jobs, and skips or down-tiers roles the rules rule out. Sweeps and tailoring read only the **Rules now in force** and **What we are missing** sections (`sed -n '/^## Rules now in force/,/^## Patterns/p' <person>/learnings.md`). The rejection log and workflow fixes, about two-thirds of the file, are history for `/improve-loop`.
 - `/tailor-application` applies the rules to every CV and letter.
 - Its **What we are missing** list is a set of questions for the person; never invent the answers.
 - **At the start of every interactive session,** check each `<person>/learnings.md` for items marked `**Open, needs applying:**`. Scheduled runs can't edit `.claude/commands/`, so they leave those fixes for you. Tell the user what is waiting, apply each one that is sound, and relabel it `Applied <date>`.
@@ -60,9 +60,17 @@ These times are **IST (GMT+5:30)**, this PC's clock. `SCHEDULE.md` gives them in
 - A scheduled run ends the moment you stop replying, so never finish while an Agent you started is still running: wait for its result, then finish the step. Run Agents in the foreground in scheduled runs.
 - Xavier's daily sweep runs the core steps plus one block (`run-sweep.ps1` passes `block=<name>`, rotating by day; see **Run plan** in `xavier-sweep.md`), so every block runs every 4 days. About 5 Claude runs a day in all, down from about 12.
 
+## Keeping usage down (2 Dec 2026)
+All runs on this PC, and Claude use on the London PC if it signs in to the same Claude account, share one usage allowance. From 28 to 30 Nov five scheduled runs stopped at once with "You've hit your session limit", and on 29 Nov two sweeps used up a whole 5-hour window. Everything a run reads stays in its context and is paid for again on every later step, so:
+- **Tailoring is the big cost.** At most 3 tailored sets per sweep, with lean agent prompts (`tailor-application.md` step 2). The learning loop only runs its test application when something changed.
+- **Read pages small.** On LinkedIn, Gmail and job boards, pull out the fields you need with `javascript_tool` (ids, titles, dates, a trimmed description) rather than `read_page` or `get_page_text` on a whole long page. Never return a whole feed, inbox or results page to the chat.
+- **No screenshots in scheduled runs** unless a step fails and you need to see why. Each one is costly, and nobody is watching.
+- **Don't re-read.** Read each instruction or profile file once per run. Don't fetch a job already in `jobs.link`.
+- **Interactive sessions:** start them on Sonnet (`/model sonnet`) and switch to Opus only to write or review a CV or letter. Use `/clear` between unrelated tasks. Turn on the visible, screenshot-heavy mode (**Visible work**, above) only when the user wants to watch.
+
 ## Tailoring in scheduled runs
 Every CV and letter a sweep prepares goes through the full `tailor-application.md` method, including the ATS scorer and critical-review agents. **Never estimate an ATS score yourself or skip the review to save time.** Prepare fewer instead, and leave the rest first in line for the next run. A set without a real score and review doesn't count as prepared. From 23 to 28 Nov 2026 most sweeps estimated the score and skipped the review.
-- **Writing is always done on Opus.** Sweeps run on Sonnet to search, but every drafting, ATS, revision and review agent is launched with `model: "opus"` (step 2 of `tailor-application.md`). Never write or edit a CV or letter in the sweep's own Sonnet context, beyond applying the reviewer's listed fixes. Quality comes before volume (28 Nov 2026).
+- **Writing is always done on Opus.** Sweeps run on Sonnet to search, but every drafting, revision and review agent is launched with `model: "opus"` (the ATS scorer, which only counts keywords, runs on Sonnet since 2 Dec 2026) (step 2 of `tailor-application.md`). Never write or edit a CV or letter in the sweep's own Sonnet context, beyond applying the reviewer's listed fixes. Quality comes before volume (28 Nov 2026).
 - **Deadlines first:** prepare hot jobs that close soonest before newer finds.
 
 ## Database inserts
