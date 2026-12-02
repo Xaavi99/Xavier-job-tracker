@@ -10,7 +10,7 @@ Xavier asked for this on 28 Nov 2026. The sweeps run on Sicily's PC (IST), which
 
 Xavier set up this group as the shared place for all three reports. That makes the group the agreed exception to the CLAUDE.md "never mix" rule about where results go. Everything else in that rule still applies.
 
-**Run times:** 10:30, 16:30 and 22:30 UK time. SCHEDULE.md explains why. In British Summer Time, keep the same UK clock times only if SCHEDULE.md says so.
+**Run time:** once a day at 10:30 UK time (three a day until 29 Nov 2026, when the home PC cut its sweeps to about 5 runs a day). SCHEDULE.md explains why. In British Summer Time, keep the same UK clock times only if SCHEDULE.md says so.
 
 The only thing this command sends is these messages, to that one group. It never messages anyone else, never replies to members, never applies and never emails.
 

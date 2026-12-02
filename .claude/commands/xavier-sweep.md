@@ -124,6 +124,17 @@ Xavier wants more consultancy roles like **AYES UK** (an engineering consultancy
 - *Integrity and reliability in Europe:* DNV (Høvik, Netherlands, Germany), Dovre Group (Bergen, Stavanger), ORS Consulting (Norway, Netherlands, Utrecht office), Omega 365 (Stavanger), Applus+ (Netherlands), Stork (Netherlands), Bilfinger Tebodin (Netherlands).
 - *Reliability and RAMS consultancies (UK):* Arup (graduate safety, risk and reliability), DNV Loughborough (energy systems reliability), AtkinsRéalis RAMS, Ricardo, Risktec (TÜV), Abbott Risk Consulting, Frazer-Nash, Engineering Safety Consultants (ES).
 
+## LinkedIn Premium (Xavier, from 29 Nov 2026)
+Xavier took LinkedIn Premium (**Premium Career**, billed through Google Play on his phone) on 29 Nov 2026 and wants the most out of it. It is his account only: never use these features from Sicily's or Shamna's sweeps. Everything here stays inside the hard rules: read, rank and draft; never send an InMail, apply or change the profile.
+- **Check it is active, once per run:** on the first job page you open, look for the Premium job insights ("How you compare", applicant counts by seniority or skills). If they are missing, say "Premium not showing" at the top of the summary and run as before.
+- **Better job lists (step 3, 3c, 2b):** use the Premium filters in the logged-in search's **All filters** panel, such as jobs where he would be a top applicant and jobs with few applicants. The first time, record the URL parameter each one adds in `xavier/applications/linkedin-daily-routine.md`, and use those URLs from then on. Never guess a parameter.
+- **Applicant insights for screening:** for each Tier A or B fit, read the Premium panel on the job page in the signed-in tab (skills matched and missing, applicant count, seniority and education mix). Put the skills he matches first in the tailored CV, list honest gaps in `notes`, and treat "fewer than 25 applicants" or "top applicant" as **early** (step 3). These reads count against the LinkedIn budget in `CLAUDE.md`, so read them only for roles that pass the first screen, at most about 10 per run.
+- **Hiring team and InMail:** where a Tier A role shows "Meet the hiring team", record the name and title in `notes`. Draft at most **2 InMails a week** (Premium gives a small monthly credit allowance, refunded only when someone replies), only to the hiring manager or recruiter named on a Tier A role he has applied to or is about to apply to. Each one is 60 to 100 words in his voice, no em dash, says which role and gives one concrete proof from his master CV. Queue it as `linkedin_message` / `awaiting_approval` with `"inmail": true` in the payload. Check `automation_log` first so no one gets two in 30 days.
+- **Who viewed his profile:** each run, open `https://www.linkedin.com/me/profile-views/`. List viewers since the last run in the summary (name, title, company). If one is a recruiter or works at a company with a tracked or Tier A role, set `hot=true` on that job with `action_needed` "Recruiter from <company> viewed your profile", and draft a connection note or InMail for approval (it counts towards the 2 a week).
+- **Salary insights:** when a job page shows a Premium salary estimate, add it to the job's `notes` (it is for Xavier's eyes, never for a letter or the WhatsApp group).
+- **Interview prep and Learning:** when a job moves to `Interview`, put a link to LinkedIn's interview prep and any matching LinkedIn Learning course in `action_needed`. Once a week, in the summary, suggest at most 2 short LinkedIn Learning courses that close a gap named in `learnings.md` (for example SAP PM or Maximo basics). Never put a course on a CV until he has finished it.
+- **Summary email:** add a short **Premium** line: profile viewers since the last run, InMails drafted this week, and any top-applicant roles found.
+
 ## Steps
 
 ### 0. Work out the time window
@@ -140,7 +151,7 @@ Search Gmail for anything new since **since** (`after:<YYYY/MM/DD>`) from recrui
 Open https://www.linkedin.com/messaging/. Scroll the conversation list until the timestamps are older than **since**.
 - **Open every thread with activity since the last sweep**, not just unread ones. Read the last messages and note who sent the newest one. A thread where the other person spoke last counts as a reply, even if LinkedIn already marked it read.
 - Pay particular attention to people in recent `automation_log` recipients (Megha, Karim, Stuart, recruiters) and anyone in `jobs` notes.
-- Ignore sponsored or InMail adverts.
+- Ignore sponsored or InMail adverts, but read genuine recruiter InMails like any other message (with Premium, more of them will arrive).
 - For each real reply: log `linkedin_check` with a one-line summary, update the related job's `notes`, set `hot=true` with `action_needed` if Xavier must act, and draft a reply as `linkedin_message` / `awaiting_approval`.
 - Also check **My Network → Invitations** for accepted or pending connection requests (for example Karim and Stuart), and log any acceptances.
 
