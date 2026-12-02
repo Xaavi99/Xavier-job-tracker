@@ -1,5 +1,5 @@
 ---
-description: Daily learning loop for one person. Reads their rejection emails, learns from them, runs a test application, checks it, fixes the workflow and emails them their CVs for review.
+description: Daily learning loop for one person. Reads their rejection emails, learns from them, runs a test application when something changed, checks it, fixes the workflow and logs a report for the tracker's Run summaries page.
 argument-hint: "<xavier|sicily|shamna>"
 ---
 
@@ -12,7 +12,7 @@ Below, `<person>` is the person, `<P>` is their `people.json` entry, and `<profi
 ## 0. Window and browser
 - **Window:** the `created_at` of the last `automation_log` row with `title='Improve loop'`, `profile` in `<profiles>` and `details` not starting `partial:`. If there is none, use 30 days ago. Also use 30 days ago when the earlier loops skipped Gmail because the person had no Chrome profile: Shamna's first loop after her profile was added on 28 Nov 2026.
 - **Browser:** run the Browser check in `CLAUDE.md` for `<person>`. Only the Gmail check matters here.
-  - If it fails, or `chrome` is null, skip only steps 1 and 6, the Gmail steps. **Still run steps 2 to 5** (learnings, test application, checks and fixes): they need no browser. A wrong account showing is the reason to stop browser work, not the whole loop. Say what was skipped at the top of the report.
+  - If it fails, or `chrome` is null, skip only step 1, the Gmail step. **Still run steps 2 to 5** (learnings, test application, checks and fixes): they need no browser. A wrong account showing is the reason to stop browser work, not the whole loop. Say what was skipped at the top of the report.
   - If the browser check fails because of the setup itself (wrong account at a `u/` slot, extension not connected, device id not found), record it under "Workflow fixes made" as an open item with what you saw, so it gets fixed.
 - **One refused step never stops the loop.** If a search, fetch or tool call is refused (permission prompt, safety check, site error), note what was refused and why, and carry on with every later step using what you have. On 27 Nov 2026 Xavier's loop stopped after its second Gmail search was refused, and the test application, checks and review email never ran. Still write the `Improve loop` row, but start its `details` with `partial: <step refused>;` so the next run's window skips it and reads that mail again.
 
@@ -94,22 +94,13 @@ For every FAIL:
    - **Shared workflow bug** (a step skipped, wrong file or path, wrong letterhead, a check that doesn't run): edit the command file, adding or adjusting the smallest instruction. Put new lines under a `## Learned fixes` heading at the end of the file you change, with the date and the evidence. Never weaken the hard rules (approval before sending, no fabrication, no em dash, never mix, the placeholder gate).
    - **Missing fact:** add a question to "What we are missing". Never fill it in yourself.
 3. Record every fix under "Workflow fixes made" in `<person>/learnings.md`: what failed, the cause, the file changed and the change.
-   - **Scheduled runs cannot edit `.claude/commands/`** (Claude Code protects it). Do not try to work around that. Instead, write the exact change as an item starting `**Open, needs applying:**`, giving the file, the old text and the new text, and list it in the review email. The next interactive session applies it (see `CLAUDE.md`) and changes the label to `Applied <date>`.
+   - **Scheduled runs cannot edit `.claude/commands/`** (Claude Code protects it). Do not try to work around that. Instead, write the exact change as an item starting `**Open, needs applying:**`, giving the file, the old text and the new text, and list it in the Improve loop row's `problems`. The next interactive session applies it (see `CLAUDE.md`) and changes the label to `Applied <date>`.
    - Files outside `.claude/` (the person's learnings and profile notes, `C:\Users\sicil\tools\*.py`) can be fixed directly. After changing a build script, rebuild any of the person's PDFs from the last 14 days that the bug affected, and say which.
 4. Re-run only the failing part of the test once and re-grade it. If it still fails, report it as open; don't loop.
 5. Clean up: keep the last 5 `_test` folders for this person and delete older ones.
 
-## 6. Email the review pack to them
-Send a **new** Gmail from their own account to `<P>.summaryEmailTo` only, verifying the To field in the compose DOM before Send. This email is pre-approved like their sweep summary, and nothing else is sent.
-- **Subject:** `CV review <DD Mon>: <N> rejections studied, test <passed>/<10> checks`.
-- **Body** (plain text, no em dash, addressed to them in the first person, signed "Your job search assistant", never signed as another person):
-  1. **Rejections since last time:** company, role, the reason given, and our diagnosis in one line.
-  2. **What we are missing:** the top 3 gaps, and the questions they can answer to fix them.
-  3. **New or changed rules:** what will change in their applications and job search from now on.
-  4. **Test result:** the job used, the score out of 10, which checks failed and what was fixed.
-  5. **CVs for review:** a list of the attachments, each with one line on what to look at.
-- **Attachments:** the test CV and letter PDFs, plus every CV and letter PDF built for them in the last 24 hours under `<person>/applications/` (newest first, at most 8 files in total).
-- Log it as `email` / `sent`, recipient `<P>.summaryEmailTo`, `profile` = their `defaultDbProfile`, title `Improve loop review email`.
+## 6. No review email (stopped 2 Dec 2026)
+The review email is no longer sent. Everything it held goes in the `Improve loop` row (step 7), which the person reads on their Run summaries page; their CVs and letters open from there and from Hot Jobs.
 
 ## 7. Log and report
-Log one `other` / `done` row titled `Improve loop` with `profile` = their `defaultDbProfile` and `details` holding the counts: rejections found, rules added, changed and dropped, test score, fixes made and checks still open. Print a 5-line summary. Then do the **tab cleanup** in `CLAUDE.md`.
+Write the `Improve loop` row as in **Run summary row** in `CLAUDE.md` (`run: "improve-loop"`): `rejections` with our one-line diagnosis as the `reason`, `missing` (top 3 questions), `rules`, `test`, and workflow fixes made or left open in `problems`. Print a 5-line summary. Then do the **tab cleanup** in `CLAUDE.md`.

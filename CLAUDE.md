@@ -18,7 +18,7 @@ The three person folders, `profile/` and `.env.local` are gitignored (personal d
 3. **Database:** every query and insert is filtered or tagged with that person's own `profile` values. Never write a row with another person's profile.
 4. **Documents:** that person's `letterSender` for `build_letter.py --sender`, and their `filePrefix` for file names. Never another person's name, email or phone.
 5. **Browser:** only that person's Chrome profile and Gmail (below). Never read or send from another person's account, even when it is signed in to the same Chrome.
-6. Summary emails go only to that person's `summaryEmailTo`, from their own Gmail.
+6. Run reports go only in that person's own rows (their `profile`), which only their Run summaries page shows.
 
 ## Learning from rejections
 Each person has `<person>/learnings.md`. `/improve-loop <person>` writes it every day from their own rejection emails and a test application.
@@ -29,14 +29,14 @@ Each person has `<person>/learnings.md`. `/improve-loop <person>` writes it ever
 
 ## Browser check (every sweep, every `/send-approved` batch and every `/improve-loop`)
 Read the person's `chrome` block in `people.json`.
-- **`chrome` is null:** no Gmail, LinkedIn, messages, Easy Apply or summary email. Run the public job search only, and say so in the report.
+- **`chrome` is null:** no Gmail, LinkedIn, messages or Easy Apply. Run the public job search only, and say so in the report.
 - **Otherwise:**
   1. Call `list_connected_browsers`. If their `deviceId` is listed, `select_browser` it. Don't open a Chrome window: their profile is already running.
   2. If `deviceId` is null or not listed (the id changes when the extension reconnects), try each connected browser in turn with check 3, closing that browser's tab before moving on, and write the id that passes into `people.json`. Only if none passes, run `powershell -File C:/Users/sicil/tools/open-chrome.ps1 -Person <person>` (it opens one blank window in their Chrome profile, or prints `NO CHROME PROFILE`) and try again. Never run it twice in one run.
-  3. Call `tabs_context_mcp` with `createIfEmpty: true` and use the **one** tab it gives you for the whole run: Gmail, LinkedIn, searches and the summary email all navigate in this tab. In it, open `https://mail.google.com/mail/?authuser=<gmail>`. Gmail redirects to `/mail/u/<N>/` for that account, and the page title must contain their `gmail`. Use that `<N>` for every Gmail URL for the rest of the run. Never use a fixed `u/` number: the order changes whenever an account signs in or out (on 23 Nov 2026 Sicily's Chrome swapped to u/0 = Sicily, u/1 = Xavier).
+  3. Call `tabs_context_mcp` with `createIfEmpty: true` and use the **one** tab it gives you for the whole run: Gmail, LinkedIn and searches all navigate in this tab. In it, open `https://mail.google.com/mail/?authuser=<gmail>`. Gmail redirects to `/mail/u/<N>/` for that account, and the page title must contain their `gmail`. Use that `<N>` for every Gmail URL for the rest of the run. Never use a fixed `u/` number: the order changes whenever an account signs in or out (on 23 Nov 2026 Sicily's Chrome swapped to u/0 = Sicily, u/1 = Xavier).
   4. Open `https://www.linkedin.com/in/me/`. It must resolve to `/in/<linkedinSlug>/`. If `linkedinSlug` is null, record the slug it resolves to in `people.json` once check 3 has passed.
   5. Each check gates only its own steps:
-     - **Gmail check fails:** skip every Gmail step, including the summary email.
+     - **Gmail check fails:** skip every Gmail step.
      - **LinkedIn check fails or hits a sign-in wall:** skip every logged-in LinkedIn step (messages, Open to Work, Easy Apply, feed) and use the public guest search instead. Never type a password or sign in for them.
      Put "browser check failed: <which>" at the top of the report. If the wrong account shows (another person's), stop all browser work for this run.
 - **Device ids (28 Nov 2026):** one Chrome profile can show under two or more device ids at once (an old one stays listed after the extension reconnects), and both work. Another Chrome profile on this PC is signed in to the Gmail of someone outside the three people (device 65c80b54 on 28 Nov): never use it; check 3 is what keeps it out, so never skip it. When a person's window is closed their profile disconnects, so ask for each person's Chrome window to stay open (minimised is fine).
@@ -56,9 +56,32 @@ All three people's sweeps run from this PC, so LinkedIn sees them as one visitor
 `C:\Users\sicil\tools\run-sweep.ps1 -Person <person> [-Job improve-loop]` is run by Task Scheduler:
 - **Sweeps, daily:** "Sicily job sweep" (07:00), "Xavier job sweep" (09:00; four a day until 29 Nov 2026), "Shamna job sweep" (12:00).
 - **Learning loops, every 2 days** (daily until 29 Nov 2026; rejections don't arrive fast enough to need more): "Sicily improve loop" (08:30) and "Xavier improve loop" (10:30) from 30 Nov, "Shamna improve loop" (13:30) on the days in between, from 29 Nov.
-These times are **IST (GMT+5:30)**, this PC's clock. `SCHEDULE.md` gives them in GMT for the London PC, whose Claude sends the reports to WhatsApp; update it whenever a time changes. Logs go to `C:\Users\sicil\job-logs\<person>-<job>-<stamp>.log`. It shares `job-lock.ps1`, so only one Claude job runs at a time on this 8 GB PC.
+These times are **IST (GMT+5:30)**, this PC's clock. `SCHEDULE.md` gives them in GMT for the London PC; update it whenever a time changes. Logs go to `C:\Users\sicil\job-logs\<person>-<job>-<stamp>.log`. It shares `job-lock.ps1`, so only one Claude job runs at a time on this 8 GB PC.
 - A scheduled run ends the moment you stop replying, so never finish while an Agent you started is still running: wait for its result, then finish the step. Run Agents in the foreground in scheduled runs.
 - Xavier's daily sweep runs the core steps plus one block (`run-sweep.ps1` passes `block=<name>`, rotating by day; see **Run plan** in `xavier-sweep.md`), so every block runs every 4 days. About 5 Claude runs a day in all, down from about 12.
+
+## Run summary row (every sweep and learning loop, 2 Dec 2026)
+**No summary emails and no WhatsApp posts.** They cost a lot of usage (composing in Gmail, attaching PDFs, checking the To field) and repeated what the database already holds. Each run's report now goes into one `automation_log` row, which the tracker's **Run summaries** page shows for each person (https://xaavi99.github.io/Xavier-job-tracker/). At the end of the run, insert it with `sb_insert.py`:
+- `kind='other'`, `status='done'`, `profile` = the person's `defaultDbProfile`, `title` = `Sweep summary` or `Improve loop`.
+- `details`: one or two plain sentences, the headline of the run. Xavier's sweep still starts it with `block=<name>;`.
+- `payload`: JSON in this shape. Leave out empty lists, keep each string to one short line, and give `job_id` wherever there is one, so the page links to its CV and letter:
+```
+{"run": "sweep" | "improve-loop", "block": "feed", "minutes": 18,
+ "counts": {"new_jobs": 3, "prepared": 1, "queued": 2, "replies": 0, "rejections": 0, "linkedin_calls": 55},
+ "problems":  ["browser check failed: Gmail", "..."],
+ "not_done":  [{"step": "3c junior search", "reason": "LinkedIn budget used"}],
+ "replies":   ["RINA closed Inspection Senior RBI Engineer; job 192 set to Closed"],
+ "waiting":   ["Easy Apply: Osbit, Mechanical Engineer (job 627)"],
+ "new_jobs":  [{"job_id": 625, "company": "Skyborn", "role": "O&M Development Engineer", "tier": "A", "why": "one line"}],
+ "prepared":  [{"job_id": 628, "company": "bp", "role": "Pressure Systems Integrity Engineer", "ats": 53}],
+ "to_confirm": ["Have you used SQL, Power BI or SAP?"],
+ "deadlines": [{"job_id": 595, "company": "South West Water", "role": "...", "deadline": "2026-12-05"}],
+ "skipped":   ["KBR Principal Consultant: too senior"],
+ "next_first": ["step 3c junior search"]}
+```
+The learning loop adds `"rejections": [{"company", "role", "reason"}]`, `"rules": {"added": [], "changed": [], "dropped": []}`, `"test": {"job", "score", "failed": []}` (or `"test skipped: nothing changed"` in `not_done`) and `"missing": [top 3 questions]`. An open `**Open, needs applying:**` item goes in `problems`.
+- Use the same step names in `not_done` from run to run (the page counts how often each step is left out). Never mention another person in a row.
+- If a run stops early (usage limit, crash, lock), `run-sweep.ps1` writes a `Run stopped` row itself, with no Claude usage.
 
 ## Keeping usage down (2 Dec 2026)
 All runs on this PC, and Claude use on the London PC if it signs in to the same Claude account, share one usage allowance. From 28 to 30 Nov five scheduled runs stopped at once with "You've hit your session limit", and on 29 Nov two sweeps used up a whole 5-hour window. Everything a run reads stays in its context and is paid for again on every later step, so:

@@ -3,7 +3,7 @@
 // wins when online and the app still opens with no signal.
 // Data: anything going to Supabase is never cached; it always comes live.
 // Bump VERSION on each release to drop the old caches.
-const VERSION = 'jt-v4';
+const VERSION = 'jt-v5';
 const SHELL = [
   './',
   './index.html',

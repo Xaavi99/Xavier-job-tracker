@@ -12,7 +12,7 @@ Xavier asked on 31 Oct 2026 to send both of them a progress update **every week*
 
 ## When it runs
 - Weekly, on or after **Saturday** (first update sent 31 Oct 2026).
-- `/daily-sweep` step 9 checks the last `mentor_update` row. If the latest is 7 or more days old, it runs this command before the summary email and lists the two drafts under "Waiting for your approval".
+- `/daily-sweep` step 9 checks the last `mentor_update` row. If the latest is 7 or more days old, it runs this command before writing the Run summary row and lists the two drafts in its `waiting` list.
 - Xavier can also run it by hand at any time.
 
 ## Steps

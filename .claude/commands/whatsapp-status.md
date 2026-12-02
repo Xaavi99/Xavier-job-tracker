@@ -1,8 +1,10 @@
 ---
-description: Post a status update for Xavier, Shamna and Sicily to the "Job Tracker" WhatsApp group (London PC, 10:30, 16:30 and 22:30 UK time)
+description: CANCELLED 2 Dec 2026. Do not post. The WhatsApp status update was replaced by the tracker's Run summaries page.
 ---
 
 # /whatsapp-status
+
+**CANCELLED on 2 Dec 2026 at the family's request. Do not open WhatsApp and do not post anything.** If this command runs (for example from a scheduled task on the London PC), stop at once and reply only: "whatsapp-status is cancelled; the London PC's scheduled task for it should be deleted." Each run's report now goes on the tracker's **Run summaries** page (https://xaavi99.github.io/Xavier-job-tracker/), so the WhatsApp posts and summary emails are no longer needed and their usage is saved. The text below is kept only for the record.
 
 Xavier asked for this on 28 Nov 2026. The sweeps run on Sicily's PC (IST), which has no WhatsApp. They write to Supabase and push to GitHub. This London PC turns those results into one message per person and posts them to the WhatsApp group **Job Tracker**, which Xavier created for the three of them.
 

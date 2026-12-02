@@ -270,6 +270,22 @@
   .log-sub{color:var(--muted);font-size:11.5px;margin-top:2px;line-height:1.45}
   .log-row details summary{cursor:pointer;color:var(--muted);font-size:11px;margin-top:4px}
   .log-row details pre{white-space:pre-wrap;font-family:var(--font-body);font-size:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px;margin-top:6px;color:var(--text)}
+  .run-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 14px;margin-bottom:10px;font-size:12.5px;line-height:1.5}
+  .run-card.stopped{border-color:rgba(255,92,92,0.35)}
+  .run-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+  .run-when{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+  .run-headline{margin-top:6px;color:var(--text)}
+  .run-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .run-chip{font-family:var(--font-mono);font-size:10.5px;padding:2px 7px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+  .run-chip b{color:var(--text);font-weight:500}
+  .run-sec{margin-top:10px}
+  .run-sec h4{font-family:var(--font-mono);font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:3px}
+  .run-sec h4.warn{color:var(--amber)}
+  .run-sec ul{margin:0;padding-left:18px}
+  .run-sec li{margin:2px 0;overflow-wrap:anywhere}
+  .run-card details summary{cursor:pointer;color:var(--muted);font-size:11.5px;margin-top:8px}
+  .run-gap{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--border);font-size:12.5px}
+  .run-gap .n{font-family:var(--font-mono);color:var(--amber);min-width:28px}
   .s-log-awaiting_approval{background:rgba(255,181,71,0.12);color:var(--amber);border:1px solid rgba(255,181,71,0.3)}
   .s-log-approved{background:rgba(255,181,71,0.06);color:var(--amber);border:1px solid rgba(255,181,71,0.2)}
   .s-log-sent,.s-log-done{background:rgba(200,255,87,0.1);color:var(--accent);border:1px solid rgba(200,255,87,0.2)}
@@ -801,6 +817,38 @@
 
 </div>
 
+<div id="runs-view" class="hidden">
+
+<div class="stats">
+  <div class="stat"><div class="stat-label">Runs, last 7 days</div><div class="stat-num accent" id="r-st-runs">—</div></div>
+  <div class="stat"><div class="stat-label">New jobs, 7 days</div><div class="stat-num" id="r-st-jobs">—</div></div>
+  <div class="stat"><div class="stat-label">CV sets prepared, 7 days</div><div class="stat-num" id="r-st-sets">—</div></div>
+  <div class="stat"><div class="stat-label">Runs stopped, 7 days</div><div class="stat-num" id="r-st-stopped">—</div></div>
+</div>
+
+<div class="path-banner" id="runs-how"></div>
+
+<details class="panel" id="runs-gaps-panel" open>
+  <summary>
+    <span class="panel-title">Steps often not done</span>
+    <span class="panel-note">Over the last 14 days, the steps runs left out and why. A step that keeps showing up here needs a change in the workflow.</span>
+  </summary>
+  <div class="panel-body" id="runs-gaps"></div>
+</details>
+
+<div class="controls">
+  <button class="filter-pill run-type-pill active" onclick="setRunType('all',this)">All</button>
+  <button class="filter-pill run-type-pill" onclick="setRunType('sweep',this)">Sweeps</button>
+  <button class="filter-pill run-type-pill" onclick="setRunType('improve-loop',this)">Learning loops</button>
+  <button class="filter-pill run-type-pill" onclick="setRunType('stopped',this)">Stopped</button>
+</div>
+
+<div id="runs-list">
+  <div class="loading"><div class="loading-spinner"></div><br>Loading from Supabase…</div>
+</div>
+
+</div>
+
 
 <div class="modal-overlay hidden" id="materials-modal" onclick="if(event.target===this)closeMaterials()">
   <div class="modal-card">
@@ -915,10 +963,12 @@ let currentProfile = localStorage.getItem('xjt_profile') || 'hot';
 const PROFILES = [
   { id: 'hot',            avatar: 'HOT',  avatarSize: 20, label: 'Hot Jobs',                 title: 'Xavier Sojan · Hot Jobs',            tab: 'Hot Jobs · Action needed',      tracks: [], kind: 'hot',        group: 'focus', person: 'Xavier',  jobProfiles: ['uk', 'europe', 'graduate-roles', 'phd', 'daniel-may'] },
   { id: 'automation',     avatar: 'AI',   avatarSize: 26, label: 'AI Automation',            title: 'Xavier Sojan · AI Automation',       tab: 'AI Automation · Activity log',  tracks: [], kind: 'automation', group: 'focus', person: 'Xavier',  logProfiles: ['uk', 'europe', 'graduate-roles', 'phd', 'daniel-may'] },
-  { id: 'shamna-hot',     avatar: 'S·HOT', avatarSize: 13, label: 'Shamna — Hot Jobs',       title: 'Shamna K · Hot Jobs',                tab: 'Shamna · Hot Jobs',             tracks: [], kind: 'hot',        group: 'focus', person: 'Shamna',  jobProfiles: ['shamna'] },
+  { id: 'runs',           avatar: 'RUN',  avatarSize: 17, label: 'Xavier — Run summaries',   title: 'Xavier Sojan · Run summaries',       tab: 'Xavier · Run summaries',        tracks: [], kind: 'runs',       group: 'focus', person: 'Xavier',  logProfiles: ['uk', 'europe', 'graduate-roles', 'phd'] },  { id: 'shamna-hot',     avatar: 'S·HOT', avatarSize: 13, label: 'Shamna — Hot Jobs',       title: 'Shamna K · Hot Jobs',                tab: 'Shamna · Hot Jobs',             tracks: [], kind: 'hot',        group: 'focus', person: 'Shamna',  jobProfiles: ['shamna'] },
   { id: 'shamna-automation', avatar: 'S·AI', avatarSize: 15, label: 'Shamna — AI Automation', title: 'Shamna K · AI Automation',          tab: 'Shamna · AI Automation',        tracks: [], kind: 'automation', group: 'focus', person: 'Shamna',  logProfiles: ['shamna'] },
+  { id: 'shamna-runs',    avatar: 'RUN',  avatarSize: 17, label: 'Shamna — Run summaries',   title: 'Shamna K · Run summaries',           tab: 'Shamna · Run summaries',        tracks: [], kind: 'runs',       group: 'focus', person: 'Shamna',  logProfiles: ['shamna'] },
   { id: 'sicily-hot',     avatar: 'SI·HOT', avatarSize: 12, label: 'Sicily — Hot Jobs',      title: 'Sicily · Hot Jobs',                  tab: 'Sicily · Hot Jobs',             tracks: [], kind: 'hot',        group: 'focus', person: 'Sicily',  jobProfiles: ['sicily', 'sicily-phd'] },
   { id: 'sicily-automation', avatar: 'SI·AI', avatarSize: 14, label: 'Sicily — AI Automation', title: 'Sicily · AI Automation',          tab: 'Sicily · AI Automation',        tracks: [], kind: 'automation', group: 'focus', person: 'Sicily',  logProfiles: ['sicily', 'sicily-phd'] },
+  { id: 'sicily-runs',    avatar: 'RUN',  avatarSize: 17, label: 'Sicily — Run summaries',   title: 'Sicily · Run summaries',             tab: 'Sicily · Run summaries',        tracks: [], kind: 'runs',       group: 'focus', person: 'Sicily',  logProfiles: ['sicily', 'sicily-phd'] },
   { id: 'uk',             avatar: 'UK',   avatarSize: 24, label: 'Xavier — UK',              title: 'Xavier Sojan · UK',                 tab: 'UK — Job Tracker',            tracks: ['industry', 'phd'], person: 'Xavier' },
   { id: 'europe',         avatar: 'EU',   avatarSize: 18, label: 'Xavier — Europe',          title: 'Xavier Sojan · Europe',             tab: 'Europe — Job Tracker',         tracks: ['europe'], person: 'Xavier' },
   { id: 'graduate-roles', avatar: 'Grad', avatarSize: 16, label: 'Xavier — Graduate Roles',  title: 'Xavier Sojan · Graduate Roles',      tab: 'Graduate Roles — Job Tracker',  tracks: ['industry'], person: 'Xavier' },
@@ -930,8 +980,8 @@ const PROFILES = [
   { id: 'courses',        avatar: 'C',    avatarSize: 28, label: 'Courses',                  title: 'Xavier Sojan · Courses',             tab: 'Courses — Learning Tracker',    tracks: [], kind: 'courses', person: 'Xavier' }
 ];
 
-const VIEW_IDS = { jobs: 'jobs-view', courses: 'courses-view', hot: 'hot-view', automation: 'automation-view' };
-const VIEW_H1 = { jobs: 'Job <span>tracker</span>', courses: 'Course <span>tracker</span>', hot: 'Hot <span>jobs</span>', automation: 'AI <span>automation</span>' };
+const VIEW_IDS = { jobs: 'jobs-view', courses: 'courses-view', hot: 'hot-view', automation: 'automation-view', runs: 'runs-view' };
+const VIEW_H1 = { jobs: 'Job <span>tracker</span>', courses: 'Course <span>tracker</span>', hot: 'Hot <span>jobs</span>', automation: 'AI <span>automation</span>', runs: 'Run <span>summaries</span>' };
 
 // The hot list means something slightly different for each person, so the
 // explainer is per-person rather than one generic set of steps.
@@ -1177,6 +1227,8 @@ function applyProfileBranding(p) {
     document.getElementById('hot-how').innerHTML = HOT_HOW[found.person] || HOT_HOW.Xavier;
   } else if (kind === 'automation') {
     document.getElementById('auto-how').innerHTML = AUTO_HOW[found.person] || AUTO_HOW.Xavier;
+  } else if (kind === 'runs') {
+    document.getElementById('runs-how').innerHTML = RUNS_HOW;
   }
   renderPhdPlan();
 }
@@ -1373,6 +1425,7 @@ function renderCurrentView() {
   if (kind === 'hot') renderHot();
   else if (kind === 'courses') renderCourses();
   else if (kind === 'automation') { if (automationLog.length) renderAutomation(); }
+  else if (kind === 'runs') { if (runRows) renderRunSummaries(); }
   else render();
 }
 
@@ -1570,6 +1623,9 @@ function chooseProfile(p) {
     if (courses.length === 0) loadCourses(); else renderCourses();
   } else if (kind === 'hot') {
     if (jobs.length === 0) loadJobs().then(renderHot); else renderHot();
+  } else if (kind === 'runs') {
+    loadRunSummaries();
+    if (jobs.length === 0) loadJobs();   // the CV & letter buttons need the applications loaded
   } else if (kind === 'automation') {
     loadAutomation();
     // the log links out to CVs and letters, which need the jobs and applications loaded
@@ -2608,6 +2664,98 @@ function renderAutomation() {
   updateMarkSeenButton();
 }
 
+// ── RUN SUMMARIES ─────────────────────────────────────────────────────────────
+// Every scheduled sweep and learning loop writes one automation_log row (title
+// 'Sweep summary' or 'Improve loop'; 'Run stopped' when run-sweep.ps1 saw it fail).
+// Its payload follows "Run summary row" in CLAUDE.md. This page replaced the
+// summary emails and the WhatsApp posts on 2 Dec 2026. Older rows have only
+// `details`, which is shown as it is.
+const RUNS_HOW = `<h3>What each run did</h3><ol>
+  <li>Every sweep and learning loop writes its report here when it finishes: new jobs, CVs prepared, what's waiting for approval, questions for you, and what it couldn't do.</li>
+  <li>A red card means the run stopped, usually because the Claude usage limit was reached. Its work moves to the next run.</li>
+  <li>"Steps often not done" shows which steps keep getting left out, so the workflow can be fixed.</li></ol>`;
+let runRows = null;
+let currentRunType = 'all';
+
+async function loadRunSummaries() {
+  try {
+    runRows = await sbFetch('automation_log?select=id,profile,title,status,details,payload,created_at'
+      + '&kind=eq.other&or=(title.eq.Sweep%20summary,title.eq.Improve%20loop,title.eq.Run%20stopped,title.ilike.*rerun*)'
+      + '&order=created_at.desc&limit=150') || [];
+    renderRunSummaries();
+  } catch (e) {
+    if (!runRows) document.getElementById('runs-list').innerHTML = '<div class="loading">Could not load the run summaries.</div>';
+  }
+}
+
+function setRunType(t, btn) {
+  activatePill('.run-type-pill', v => currentRunType = v, t, btn, renderRunSummaries);
+}
+
+function runTypeOf(r) {
+  if (r.title === 'Run stopped') return 'stopped';
+  return (r.payload && r.payload.run) || (r.title === 'Improve loop' ? 'improve-loop' : 'sweep');
+}
+
+function renderRunSummaries() {
+  if (!runRows) return;
+  const scoped = runRows.filter(inCurrentLogScope);
+  const p = x => x.payload || {};
+  const weekAgo = Date.now() - 7 * 864e5, fortnight = Date.now() - 14 * 864e5;
+  const week = scoped.filter(x => new Date(x.created_at) > weekAgo);
+  const sum = (rows, k) => rows.reduce((n, x) => n + (Number((p(x).counts || {})[k]) || 0), 0);
+  document.getElementById('r-st-runs').textContent = week.filter(x => runTypeOf(x) !== 'stopped').length;
+  document.getElementById('r-st-jobs').textContent = sum(week, 'new_jobs');
+  document.getElementById('r-st-sets').textContent = sum(week, 'prepared');
+  document.getElementById('r-st-stopped').textContent = week.filter(x => runTypeOf(x) === 'stopped').length;
+
+  // Steps left out: grouped by step name, with the latest reason.
+  const gaps = {};
+  scoped.filter(x => new Date(x.created_at) > fortnight).forEach(x => (p(x).not_done || []).forEach(g => {
+    const step = typeof g === 'string' ? g : (g.step || '?');
+    const reason = typeof g === 'string' ? '' : (g.reason || '');
+    if (!gaps[step]) gaps[step] = { n: 0, reason };
+    gaps[step].n++;
+  }));
+  const gapList = Object.entries(gaps).sort((a, b) => b[1].n - a[1].n);
+  document.getElementById('runs-gaps').innerHTML = gapList.length
+    ? gapList.map(([s, g]) => `<div class="run-gap"><span class="n">${g.n}×</span><span><b>${esc(s)}</b>${g.reason ? ' · ' + esc(g.reason) : ''}</span></div>`).join('')
+    : '<div class="log-sub">Nothing left out in the last 14 days.</div>';
+
+  const rows = scoped.filter(x => currentRunType === 'all' || runTypeOf(x) === currentRunType);
+  const list = document.getElementById('runs-list');
+  if (!rows.length) { list.innerHTML = '<div class="loading">no runs match this filter</div>'; return; }
+  const line = v => typeof v === 'string' ? esc(v)
+    : v.step ? esc(v.step + (v.reason ? ': ' + v.reason : ''))
+    : esc([v.company, v.role].filter(Boolean).join(', ') + (v.tier ? ' · tier ' + v.tier : '') + (v.ats != null ? ' · ATS ' + v.ats : '')
+      + (v.deadline ? ' · closes ' + v.deadline : '') + (v.why ? ': ' + v.why : '') + (v.reason ? ': ' + v.reason : ''))
+      + (v.job_id && applicationsMap[v.job_id] ? ` <button class="btn" style="padding:1px 8px;font-size:11px" onclick="openMaterials(${Number(v.job_id)})">CV &amp; letter</button>` : '');
+  const sec = (title, items, warn) => items && items.length
+    ? `<div class="run-sec"><h4${warn ? ' class="warn"' : ''}>${title}</h4><ul>${items.map(v => `<li>${line(v)}</li>`).join('')}</ul></div>` : '';
+  const TYPE_LABEL = { sweep: 'sweep', 'improve-loop': 'learning loop', stopped: 'stopped' };
+  list.innerHTML = rows.map(x => {
+    const d = p(x), c = d.counts || {}, type = runTypeOf(x);
+    const when = new Date(x.created_at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const chips = [['new jobs', c.new_jobs], ['CV sets', c.prepared], ['to approve', c.queued], ['replies', c.replies],
+      ['rejections', c.rejections], ['LinkedIn calls', c.linkedin_calls], ['minutes', d.minutes]]
+      .filter(([, v]) => v != null).map(([k, v]) => `<span class="run-chip"><b>${esc(String(v))}</b> ${k}</span>`).join('');
+    const test = d.test ? [`${d.test.job || 'test'}: ${d.test.score || ''}${d.test.failed && d.test.failed.length ? ' · failed: ' + d.test.failed.join(', ') : ''}`] : null;
+    const rules = d.rules ? [].concat((d.rules.added || []).map(r => 'added: ' + r), (d.rules.changed || []).map(r => 'changed: ' + r), (d.rules.dropped || []).map(r => 'dropped: ' + r)) : null;
+    const body = sec('Problems', d.problems, true) + sec('Not done', d.not_done, true) + sec('Replies', d.replies)
+      + sec('Waiting for approval', d.waiting) + sec('New jobs', d.new_jobs) + sec('CVs and letters prepared', d.prepared)
+      + sec('Questions for you', d.to_confirm) + sec('Deadlines', d.deadlines) + sec('Rejections studied', d.rejections)
+      + sec('Rules', rules) + sec('Test application', test) + sec('What we are missing', d.missing)
+      + sec('Funded PhD positions', d.phd) + sec('Coverage by source', d.coverage) + sec('Next run does first', d.next_first);
+    const skipped = d.skipped && d.skipped.length ? `<details><summary>Screened out (${d.skipped.length})</summary>${sec('', d.skipped)}</details>` : '';
+    return `<div class="run-card${type === 'stopped' ? ' stopped' : ''}">
+      <div class="run-head"><span class="run-when">${esc(when)}</span><span class="log-kind">${esc(TYPE_LABEL[type] || type)}</span>
+        ${d.block ? `<span class="log-kind">block: ${esc(d.block)}</span>` : ''}${isNewLog(x) ? NEW_PILL : ''}</div>
+      ${x.details ? `<div class="run-headline">${esc(x.details)}</div>` : ''}
+      ${chips ? `<div class="run-chips">${chips}</div>` : ''}${body}${skipped}
+    </div>`;
+  }).join('');
+}
+
 function showToast(msg, isError = false) {
   const el = document.getElementById('toast');
   el.textContent = msg;
@@ -2648,7 +2796,7 @@ function newCountFor(person, kind, scope) {
     + (kind !== 'jobs' ? count(frontCounts.newLog, 'log', 'created_at') : 0);
 }
 
-function viewSeenKind(p) { const k = profileKind(p); return k === 'automation' ? 'log' : k === 'courses' ? null : 'jobs'; }
+function viewSeenKind(p) { const k = profileKind(p); return k === 'automation' ? 'log' : (k === 'courses' || k === 'runs') ? null : 'jobs'; }
 
 function markViewSeen() {
   const p = PROFILES.find(x => x.id === currentProfile);
@@ -2743,6 +2891,7 @@ async function autoRefresh(force) {
         if (appsChanged) await loadApplications();          // re-renders the current view
         else if (jobsChanged) renderCurrentView();
         if (logChanged) await loadAutomation();
+        if (kind === 'runs') await loadRunSummaries();
       }
       lastSyncAt = new Date();
     }
