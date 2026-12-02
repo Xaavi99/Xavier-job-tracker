@@ -38,6 +38,8 @@ From 28 to 30 Nov, five runs on Sicily's PC stopped at the start with "You've hi
 - Delete the WhatsApp report task (see above).
 - Avoid heavy runs between 01:30 and 08:30 GMT, when this PC's runs happen.
 
+**London PC answer (2 Dec 2026): yes, same Claude account, so both PCs share one allowance.** The `JobTracker WhatsApp Status` scheduled task was deleted on the London PC on 2 Dec, and nothing more will be posted to the WhatsApp group.
+
 This PC cut its own usage on 2 Dec: the ATS scorer moved to Sonnet, agent prompts are leaner, each sweep prepares at most 3 CV and letter sets, and the learning-loop tests run only when something has changed.
 
 ## Changing a time
