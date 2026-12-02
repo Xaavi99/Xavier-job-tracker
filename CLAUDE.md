@@ -84,7 +84,7 @@ The learning loop adds `"rejections": [{"company", "role", "reason"}]`, `"rules"
 - If a run stops early (usage limit, crash, lock), `run-sweep.ps1` writes a `Run stopped` row itself, with no Claude usage.
 
 ## Keeping usage down (2 Dec 2026)
-All runs on this PC, and Claude use on the London PC if it signs in to the same Claude account, share one usage allowance. From 28 to 30 Nov five scheduled runs stopped at once with "You've hit your session limit", and on 29 Nov two sweeps used up a whole 5-hour window. Everything a run reads stays in its context and is paid for again on every later step, so:
+All runs on this PC and all Claude use on the London PC share one usage allowance (same Claude account, confirmed 2 Dec 2026), so heavy work on either PC cuts what the other can do. From 28 to 30 Nov five scheduled runs stopped at once with "You've hit your session limit", and on 29 Nov two sweeps used up a whole 5-hour window. Everything a run reads stays in its context and is paid for again on every later step, so:
 - **Tailoring is the big cost.** At most 3 tailored sets per sweep, with lean agent prompts (`tailor-application.md` step 2). The learning loop only runs its test application when something changed.
 - **Read pages small.** On LinkedIn, Gmail and job boards, pull out the fields you need with `javascript_tool` (ids, titles, dates, a trimmed description) rather than `read_page` or `get_page_text` on a whole long page. Never return a whole feed, inbox or results page to the chat.
 - **No screenshots in scheduled runs** unless a step fails and you need to see why. Each one is costly, and nobody is watching.
