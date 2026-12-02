@@ -2745,7 +2745,7 @@ function renderRunSummaries() {
       + sec('Waiting for approval', d.waiting) + sec('New jobs', d.new_jobs) + sec('CVs and letters prepared', d.prepared)
       + sec('Questions for you', d.to_confirm) + sec('Deadlines', d.deadlines) + sec('Rejections studied', d.rejections)
       + sec('Rules', rules) + sec('Test application', test) + sec('What we are missing', d.missing)
-      + sec('Funded PhD positions', d.phd) + sec('Coverage by source', d.coverage) + sec('Next run does first', d.next_first);
+      + sec('LinkedIn Premium', d.premium) + sec('Funded PhD positions', d.phd) + sec('Coverage by source', d.coverage) + sec('Next run does first', d.next_first);
     const skipped = d.skipped && d.skipped.length ? `<details><summary>Screened out (${d.skipped.length})</summary>${sec('', d.skipped)}</details>` : '';
     return `<div class="run-card${type === 'stopped' ? ' stopped' : ''}">
       <div class="run-head"><span class="run-when">${esc(when)}</span><span class="log-kind">${esc(TYPE_LABEL[type] || type)}</span>

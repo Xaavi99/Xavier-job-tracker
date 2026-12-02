@@ -133,7 +133,7 @@ Xavier took LinkedIn Premium (**Premium Career**, billed through Google Play on 
 - **Who viewed his profile:** each run, open `https://www.linkedin.com/me/profile-views/`. List viewers since the last run in the summary (name, title, company). If one is a recruiter or works at a company with a tracked or Tier A role, set `hot=true` on that job with `action_needed` "Recruiter from <company> viewed your profile", and draft a connection note or InMail for approval (it counts towards the 2 a week).
 - **Salary insights:** when a job page shows a Premium salary estimate, add it to the job's `notes` (it is for Xavier's eyes, never for a letter or the WhatsApp group).
 - **Interview prep and Learning:** when a job moves to `Interview`, put a link to LinkedIn's interview prep and any matching LinkedIn Learning course in `action_needed`. Once a week, in the summary, suggest at most 2 short LinkedIn Learning courses that close a gap named in `learnings.md` (for example SAP PM or Maximo basics). Never put a course on a CV until he has finished it.
-- **Summary email:** add a short **Premium** line: profile viewers since the last run, InMails drafted this week, and any top-applicant roles found.
+- **Run summary row:** add a `"premium": [...]` list: profile viewers since the last run, InMails drafted this week, and any top-applicant roles found.
 
 ## Steps
 
